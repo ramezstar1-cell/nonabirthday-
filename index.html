@@ -91,7 +91,6 @@
       overflow-x: hidden;
     }
 
-    /* Decorative Gold Text Shimmer */
     .gold-gradient-text {
       background: linear-gradient(90deg, #A6783C 0%, #E6C18A 35%, #C99A5B 65%, #A6783C 100%);
       background-size: 200% auto;
@@ -100,7 +99,6 @@
       animation: shimmer 5s linear infinite;
     }
 
-    /* Polaroid Card Styling */
     .polaroid-card {
       background: #FFFFFF;
       border-radius: 1.25rem;
@@ -114,7 +112,6 @@
       box-shadow: 0 20px 40px -10px rgba(59, 16, 36, 0.15), 0 8px 18px -4px rgba(201, 154, 91, 0.22);
     }
 
-    /* Sparkle Background Canvas */
     #sparkle-canvas {
       position: fixed;
       top: 0;
@@ -125,7 +122,6 @@
       z-index: 1;
     }
 
-    /* Custom Scrollbar */
     ::-webkit-scrollbar {
       width: 8px;
     }
@@ -140,12 +136,10 @@
       background: #C99A5B;
     }
 
-    /* Candle Flame Glow */
     .candle-flame {
       box-shadow: 0 0 14px 4px rgba(255, 193, 7, 0.75), 0 0 28px 8px rgba(255, 111, 0, 0.45);
     }
 
-    /* Festive Rising Balloons & Floating Hearts */
     @keyframes floatBalloonUp {
       0% {
         transform: translate3d(0, 0, 0) rotate(var(--tilt-start, -4deg)) scale(0.85);
@@ -210,22 +204,15 @@
 </head>
 
 <body class="relative min-h-screen selection:bg-roseblush-200 selection:text-plum-900">
-  <!-- Ambient Floating Sparkles Canvas -->
   <canvas id="sparkle-canvas"></canvas>
-
-  <!-- Celebration Balloons Overlay Container -->
   <div id="balloons-layer" class="fixed inset-0 pointer-events-none z-40 overflow-hidden"></div>
-
-  <!-- Toast Notification Container -->
   <div
     id="toast-container"
     class="fixed top-5 left-1/2 -translate-x-1/2 z-50 flex flex-col items-center gap-2 pointer-events-none w-11/12 max-w-md"
   ></div>
 
-  <!-- Top Navigation / Action Bar -->
   <header class="sticky top-0 z-30 backdrop-blur-md bg-cream-50/85 border-b border-champagne-300/60">
     <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between gap-2">
-      <!-- Brand / Mom Emblem -->
       <div class="flex items-center gap-2.5">
         <div
           class="w-10 h-10 rounded-full bg-gradient-to-br from-plum-800 to-roseblush-600 flex items-center justify-center text-cream-50 shadow-md border border-champagne-400"
@@ -238,9 +225,7 @@
         </div>
       </div>
 
-      <!-- Quick Controls -->
       <div class="flex items-center gap-2">
-        <!-- Music Toggle Button -->
         <button
           id="music-toggle-btn"
           type="button"
@@ -251,7 +236,6 @@
           <span class="hidden sm:inline" id="music-label">موسيقى العيد</span>
         </button>
 
-        <!-- Preview Celebration Mode Toggle -->
         <button
           id="preview-celebration-btn"
           type="button"
@@ -261,7 +245,6 @@
           <span id="preview-btn-text">معاينة يوم العيد</span>
         </button>
 
-        <!-- Share Link Button -->
         <button
           id="share-link-btn"
           type="button"
@@ -274,17 +257,13 @@
     </div>
   </header>
 
-  <!-- Main Content Wrapper -->
   <main class="relative z-10 max-w-6xl mx-auto px-4 pt-8 pb-24">
-    <!-- HERO SECTION -->
     <section
       class="relative rounded-3xl bg-gradient-to-b from-white via-cream-100 to-roseblush-100/50 border border-champagne-300/80 shadow-xl p-6 sm:p-10 md:p-12 text-center overflow-hidden mb-12"
     >
-      <!-- Decorative Corner Ornaments -->
       <div class="absolute -top-10 -right-10 w-40 h-40 rounded-full bg-champagne-300/20 blur-2xl pointer-events-none"></div>
       <div class="absolute -bottom-12 -left-12 w-48 h-48 rounded-full bg-roseblush-200/35 blur-2xl pointer-events-none"></div>
 
-      <!-- Affectionate Nickname Pills -->
       <div class="inline-flex flex-wrap items-center justify-center gap-2 mb-5">
         <span
           class="px-3.5 py-1 rounded-full bg-plum-900 text-champagne-300 text-xs sm:text-sm font-bold tracking-wide shadow-sm"
@@ -303,7 +282,6 @@
         </span>
       </div>
 
-      <!-- Main Headline -->
       <h1 class="font-amiri text-4xl sm:text-5xl md:text-6xl font-bold text-plum-900 leading-tight mb-3">
         كل سنة وإنتِ طيبة يا <span class="gold-gradient-text">ماما فاطمة</span>
       </h1>
@@ -316,7 +294,6 @@
         <span class="font-bold text-plum-900 underline decoration-champagne-500 decoration-2 underline-offset-4">١٥ ديسمبر</span> 🤍
       </p>
 
-      <!-- LIVE COUNTDOWN TIMER (Visible before Dec 15 or when not in preview mode) -->
       <div id="countdown-wrapper" class="max-w-xl mx-auto mb-8">
         <div class="text-xs sm:text-sm font-bold text-champagne-600 mb-3 flex items-center justify-center gap-2">
           <span>⏳</span>
@@ -343,7 +320,6 @@
         </div>
       </div>
 
-      <!-- BIRTHDAY CELEBRATION MODE & INTERACTIVE CAKE (Visible on Dec 15 or Preview Mode) -->
       <div
         id="celebration-stage"
         class="hidden max-w-xl mx-auto mb-8 rounded-3xl bg-gradient-to-b from-plum-900 to-plum-800 text-cream-50 p-6 sm:p-8 shadow-2xl border-2 border-champagne-400 transition-all"
@@ -358,11 +334,8 @@
           اضغطي على اللهب فوق الشموع عشان تطفيهم وتسمعي تهنئة عيد الميلاد ✨
         </p>
 
-        <!-- Interactive SVG Birthday Cake -->
         <div class="relative flex flex-col items-center justify-center select-none my-2">
-          <!-- Candles Row -->
           <div id="candles-container" class="flex items-end justify-center gap-6 sm:gap-8 mb-[-6px] z-10">
-            <!-- Candle 1 -->
             <button
               type="button"
               onclick="blowCandle(0)"
@@ -377,7 +350,6 @@
               <div class="w-3.5 h-12 rounded-t-md bg-gradient-to-b from-roseblush-200 to-roseblush-500 border border-white/60 shadow"></div>
             </button>
 
-            <!-- Candle 2 -->
             <button
               type="button"
               onclick="blowCandle(1)"
@@ -392,7 +364,6 @@
               <div class="w-3.5 h-14 rounded-t-md bg-gradient-to-b from-champagne-300 to-champagne-500 border border-white/60 shadow"></div>
             </button>
 
-            <!-- Candle 3 -->
             <button
               type="button"
               onclick="blowCandle(2)"
@@ -408,18 +379,15 @@
             </button>
           </div>
 
-          <!-- Cake Tiers -->
           <div class="w-48 sm:w-56 h-14 rounded-t-2xl bg-gradient-to-r from-roseblush-100 via-white to-roseblush-100 border-b-4 border-roseblush-200 shadow-inner flex items-center justify-center relative">
             <span class="font-playfair font-bold text-plum-800 text-sm tracking-wider">Nona &amp; Tota</span>
           </div>
           <div class="w-60 sm:w-72 h-16 rounded-t-xl rounded-b-2xl bg-gradient-to-r from-champagne-300 via-champagne-400 to-champagne-300 shadow-lg flex items-center justify-center border-t-2 border-white">
             <span class="font-amiri font-bold text-plum-900 text-lg">كل عام وأنتِ بخير ❤️</span>
           </div>
-          <!-- Cake Plate -->
           <div class="w-72 sm:w-80 h-3 rounded-full bg-cream-200/90 shadow-md mt-0.5"></div>
         </div>
 
-        <!-- Relight Candles Button (hidden until blown) -->
         <button
           id="relight-btn"
           type="button"
@@ -430,7 +398,6 @@
         </button>
       </div>
 
-      <!-- Primary Call to Action Buttons -->
       <div class="flex flex-col sm:flex-row items-center justify-center gap-3.5">
         <button
           id="open-modal-btn"
@@ -452,9 +419,7 @@
       </div>
     </section>
 
-    <!-- MEMORIES & WISHES WALL SECTION -->
     <section id="memories-section">
-      <!-- Wall Header & Filters -->
       <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
         <div>
           <div class="flex items-center gap-2 text-champagne-600 text-sm font-bold mb-1">
@@ -472,7 +437,6 @@
           </h2>
         </div>
 
-        <!-- Filter Tabs -->
         <div class="inline-flex p-1.5 rounded-2xl bg-white border border-champagne-300 shadow-sm self-start">
           <button
             type="button"
@@ -498,23 +462,19 @@
         </div>
       </div>
 
-      <!-- Live Cloud Sync Status Indicator -->
       <div id="sync-status" class="mb-6 flex items-center gap-2 text-xs text-plum-700/80">
         <span id="sync-dot" class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
         <span id="sync-text">جاري الاتصال بالحائط السحابي المشترك...</span>
       </div>
 
-      <!-- Loading Skeletons -->
       <div id="loading-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
         <div class="polaroid-card p-5 animate-pulse h-64 bg-white/70"></div>
         <div class="polaroid-card p-5 animate-pulse h-64 bg-white/70"></div>
         <div class="polaroid-card p-5 animate-pulse h-64 bg-white/70"></div>
       </div>
 
-      <!-- Masonry / Responsive Cards Grid -->
       <div id="wishes-grid" class="columns-1 sm:columns-2 lg:columns-3 gap-6 space-y-6 hidden"></div>
 
-      <!-- Empty Filter State -->
       <div
         id="empty-filter-state"
         class="hidden text-center py-16 px-6 rounded-3xl bg-gradient-to-b from-white/95 to-cream-100/90 border border-champagne-300 shadow-sm"
@@ -539,7 +499,6 @@
     </section>
   </main>
 
-  <!-- ADD WISH & MEMORY MODAL -->
   <div
     id="wish-modal"
     class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-plum-900/60 backdrop-blur-sm overflow-y-auto"
@@ -549,7 +508,6 @@
     <div
       class="relative w-full max-w-lg rounded-3xl bg-cream-50 border-2 border-champagne-400 shadow-2xl p-6 sm:p-8 my-8 transform transition-all"
     >
-      <!-- Close Button -->
       <button
         id="close-modal-btn"
         type="button"
@@ -572,7 +530,6 @@
       </div>
 
       <form id="wish-form" class="space-y-4">
-        <!-- Sender Name -->
         <div>
           <label for="sender-name" class="block text-sm font-bold text-plum-900 mb-1.5">
             اسمك أو صلة القرابة <span class="text-roseblush-600">*</span>
@@ -587,7 +544,6 @@
           />
         </div>
 
-        <!-- Nickname Selector -->
         <div>
           <label class="block text-sm font-bold text-plum-900 mb-1.5">
             بتدلعها وتقولها يا إيه؟ ✨
@@ -620,7 +576,6 @@
           </div>
         </div>
 
-        <!-- Heartfelt Message -->
         <div>
           <label for="wish-message" class="block text-sm font-bold text-plum-900 mb-1.5">
             رسالتك أو ذكرى حلوة معاها <span class="text-roseblush-600">*</span>
@@ -635,7 +590,6 @@
           ></textarea>
         </div>
 
-        <!-- Optional Memory Photo Upload -->
         <div>
           <label class="block text-sm font-bold text-plum-900 mb-1.5">
             أضف صورة ليكم سوا (اختياري) 📸
@@ -660,7 +614,6 @@
               </span>
             </div>
 
-            <!-- Image Preview Container -->
             <div id="photo-preview-wrapper" class="hidden relative">
               <img
                 id="photo-preview-img"
@@ -679,7 +632,6 @@
           </div>
         </div>
 
-        <!-- Submit Button -->
         <button
           id="submit-wish-btn"
           type="submit"
@@ -692,7 +644,6 @@
     </div>
   </div>
 
-  <!-- PHOTO LIGHTBOX MODAL -->
   <div
     id="lightbox-modal"
     class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm"
@@ -714,25 +665,11 @@
     </div>
   </div>
 
-  <!-- Firebase & Application Logic -->
+  <!-- Firebase Realtime Database & Application Logic -->
   <script type="module">
-    import { initializeApp } from 'https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js';
-    import { getAuth, signInAnonymously, signInWithCustomToken } from 'https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js';
-    import {
-      getFirestore,
-      collection,
-      addDoc,
-      onSnapshot,
-      doc,
-      updateDoc,
-      increment,
-      serverTimestamp,
-      query
-    } from 'https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js';
+    import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js';
+    import { getDatabase, ref, push, onValue, runTransaction } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js';
 
-    // ==========================================
-    // 1. STATE & CONFIGURATION
-    // ==========================================
     const TARGET_BIRTHDAY = new Date('2026-12-15T00:00:00');
     let isPreviewCelebration = false;
     let currentFilter = 'all';
@@ -740,14 +677,19 @@
     let allWishes = [];
     let likedWishIds = new Set();
     let db = null;
-    let auth = null;
-    let currentUser = null;
+    let wishesDbRef = null;
 
-    const appId = typeof __app_id !== 'undefined' ? __app_id : 'fatma-nona-tota-birthday';
+    const firebaseConfig = {
+      apiKey: "AIzaSyBOEzB-OkercSRKk6qljue-wIyGFXmFODY",
+      authDomain: "nona-birthday.firebaseapp.com",
+      databaseURL: "https://nona-birthday-default-rtdb.firebaseio.com",
+      projectId: "nona-birthday",
+      storageBucket: "nona-birthday.firebasestorage.app",
+      messagingSenderId: "369340420135",
+      appId: "1:369340420135:web:b49ab1d74fe8d6bd9cfe02",
+      measurementId: "G-KZ0S9N5YBT"
+    };
 
-    // ==========================================
-    // 2. TOAST NOTIFICATION SYSTEM
-    // ==========================================
     function showToast(message, emoji = '✨') {
       const container = document.getElementById('toast-container');
       const toast = document.createElement('div');
@@ -766,90 +708,58 @@
       }, 3600);
     }
 
-    // ==========================================
-    // 3. FIREBASE INITIALIZATION & REAL-TIME SYNC
-    // ==========================================
-    async function initDataLayer() {
+    function initDataLayer() {
       const syncDot = document.getElementById('sync-dot');
       const syncText = document.getElementById('sync-text');
 
       try {
-        if (typeof __firebase_config === 'undefined' || !__firebase_config) {
-          throw new Error('Missing Firebase configuration');
-        }
-
-        const firebaseConfig = JSON.parse(__firebase_config);
         const app = initializeApp(firebaseConfig);
-        auth = getAuth(app);
-        db = getFirestore(app);
-
-        // RULE 3: Authenticate FIRST and await before any Firestore query
-        if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
-          const cred = await signInWithCustomToken(auth, __initial_auth_token);
-          currentUser = cred.user;
-        } else {
-          const cred = await signInAnonymously(auth);
-          currentUser = cred.user;
-        }
-
-        if (!currentUser) {
-          throw new Error('Authentication did not return a user');
-        }
+        db = getDatabase(app);
+        wishesDbRef = ref(db, 'birthday_wishes');
 
         syncDot.className = 'w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse';
         syncText.textContent = 'الحائط متصل ومباشر — أي تهنئة أو صورة بتتبعت بتظهر فوراً لكل اللي معاهم اللينك';
 
-        subscribeToWishes();
+        onValue(
+          wishesDbRef,
+          (snapshot) => {
+            const raw = snapshot.val();
+            const liveDocs = [];
+
+            if (raw && typeof raw === 'object') {
+              Object.entries(raw).forEach(([id, data]) => {
+                if (!data) return;
+                liveDocs.push({
+                  id,
+                  senderName: data.senderName || 'محب لـ ماما فاطمة',
+                  nickname: data.nickname || 'Nona',
+                  message: data.message || '',
+                  photoData: data.photoData || null,
+                  hearts: typeof data.hearts === 'number' ? data.hearts : 1,
+                  createdAtMs: typeof data.createdAtMs === 'number' ? data.createdAtMs : Date.now(),
+                });
+              });
+            }
+
+            liveDocs.sort((a, b) => b.createdAtMs - a.createdAtMs);
+            allWishes = liveDocs;
+            renderWishes();
+          },
+          (error) => {
+            console.error('Realtime Database error:', error);
+            syncDot.className = 'w-2.5 h-2.5 rounded-full bg-amber-500';
+            syncText.textContent = 'تعذر الاتصال بقاعدة البيانات حالياً — تأكد من قواعد Realtime Database';
+            renderWishes();
+          }
+        );
       } catch (err) {
         console.error('Firebase initialization error:', err);
         syncDot.className = 'w-2.5 h-2.5 rounded-full bg-amber-500';
-        syncText.textContent = 'تعذر الاتصال بالسحابة حالياً — يرجى إعادة تحميل الصفحة';
+        syncText.textContent = 'تعذر تهيئة الاتصال حالياً';
         renderWishes();
       }
     }
 
-    function subscribeToWishes() {
-      if (!db || !currentUser) return;
-
-      // RULE 1: Strict public path /artifacts/{appId}/public/data/{collectionName}
-      const wishesRef = collection(db, 'artifacts', appId, 'public', 'data', 'birthday_wishes');
-      // RULE 2: Simple collection query without orderBy/where/limit
-      const q = query(wishesRef);
-
-      onSnapshot(
-        q,
-        (snapshot) => {
-          const liveDocs = [];
-          snapshot.forEach((docSnap) => {
-            const data = docSnap.data();
-            liveDocs.push({
-              id: docSnap.id,
-              senderName: data.senderName || 'محب لـ ماما فاطمة',
-              nickname: data.nickname || 'Nona',
-              message: data.message || '',
-              photoData: data.photoData || null,
-              hearts: typeof data.hearts === 'number' ? data.hearts : 1,
-              createdAtMs: typeof data.createdAtMs === 'number' ? data.createdAtMs : Date.now(),
-            });
-          });
-
-          // Sort newest first in memory
-          liveDocs.sort((a, b) => b.createdAtMs - a.createdAtMs);
-
-          allWishes = liveDocs;
-          renderWishes();
-        },
-        (error) => {
-          console.error('Firestore snapshot error:', error);
-          showToast('حدث خطأ في مزامنة التهاني', '⚠️');
-          renderWishes();
-        }
-      );
-    }
-
-    // ==========================================
-    // 4. RENDERING THE MEMORY WALL
-    // ==========================================
     function escapeHTML(str) {
       const div = document.createElement('div');
       div.textContent = str;
@@ -942,7 +852,6 @@
           return `
             <article class="polaroid-card break-inside-avoid p-5 mb-6 flex flex-col justify-between">
               <div>
-                <!-- Card Header -->
                 <div class="flex items-center justify-between gap-2 mb-3">
                   <div class="flex items-center gap-2.5">
                     <div class="w-9 h-9 rounded-full bg-gradient-to-br from-champagne-400 to-roseblush-500 text-white font-bold text-sm flex items-center justify-center shadow-sm">
@@ -959,16 +868,13 @@
                   </span>
                 </div>
 
-                <!-- Polaroid Photo if present -->
                 ${photoBlock}
 
-                <!-- Heartfelt Message -->
                 <p class="font-tajawal text-plum-900/95 text-sm sm:text-base leading-relaxed whitespace-pre-line">
                   “${safeMsg}”
                 </p>
               </div>
 
-              <!-- Card Footer / Love Reaction -->
               <div class="mt-4 pt-3 border-t border-cream-200 flex items-center justify-between">
                 <span class="text-[11px] text-champagne-600 font-semibold">
                   ذكرى مرسلة لـ فاطمة 💌
@@ -993,10 +899,7 @@
         .join('');
     }
 
-    // ==========================================
-    // 5. IMAGE COMPRESSION & WISH SUBMISSION
-    // ==========================================
-    function compressImageFile(file, maxWidth = 720, quality = 0.68) {
+    function compressImageFile(file, maxWidth = 640, quality = 0.6) {
       return new Promise((resolve, reject) => {
         const reader = new FileReader();
         reader.onload = (event) => {
@@ -1059,8 +962,8 @@
     wishForm.addEventListener('submit', async (e) => {
       e.preventDefault();
 
-      if (!db || !currentUser) {
-        showToast('برجاء الانتظار لحظة حتى يكتمل الاتصال بالسحابة...', '⏳');
+      if (!wishesDbRef) {
+        showToast('برجاء الانتظار لحظة حتى يكتمل الاتصال بقاعدة البيانات...', '⏳');
         return;
       }
 
@@ -1075,16 +978,13 @@
       submitBtn.innerHTML = '<span>جاري النشر على الحائط...</span><span>⏳</span>';
 
       try {
-        const wishesRef = collection(db, 'artifacts', appId, 'public', 'data', 'birthday_wishes');
-        await addDoc(wishesRef, {
+        await push(wishesDbRef, {
           senderName,
           nickname,
           message,
           photoData: compressedPhotoBase64 || null,
           hearts: 1,
-          authorUid: currentUser.uid,
           createdAtMs: Date.now(),
-          createdAt: serverTimestamp(),
         });
 
         closeWishModal();
@@ -1104,11 +1004,8 @@
       }
     });
 
-    // ==========================================
-    // 6. LIKE / HEART REACTIONS
-    // ==========================================
     window.toggleLike = async function (wishId) {
-      if (!db || !currentUser) return;
+      if (!db || !wishId) return;
 
       if (likedWishIds.has(wishId)) {
         showToast('إنت بالفعل عملت قلب للتهنئة دي ❤️', '💖');
@@ -1117,7 +1014,6 @@
 
       likedWishIds.add(wishId);
 
-      // Optimistic UI update
       const target = allWishes.find((w) => w.id === wishId);
       if (target) {
         target.hearts += 1;
@@ -1125,18 +1021,13 @@
       }
 
       try {
-        const wishDocRef = doc(db, 'artifacts', appId, 'public', 'data', 'birthday_wishes', wishId);
-        await updateDoc(wishDocRef, {
-          hearts: increment(1),
-        });
+        const heartsRef = ref(db, `birthday_wishes/${wishId}/hearts`);
+        await runTransaction(heartsRef, (currentHearts) => (currentHearts || 1) + 1);
       } catch (err) {
         console.error('Like update error:', err);
       }
     };
 
-    // ==========================================
-    // 7. COUNTDOWN & CELEBRATION MODE
-    // ==========================================
     function updateCountdown() {
       const now = new Date();
       const diff = TARGET_BIRTHDAY - now;
@@ -1167,7 +1058,6 @@
     setInterval(updateCountdown, 1000);
     updateCountdown();
 
-    // Preview Celebration Toggle Button
     const previewBtn = document.getElementById('preview-celebration-btn');
     const previewBtnText = document.getElementById('preview-btn-text');
 
@@ -1183,9 +1073,6 @@
       }
     });
 
-    // ==========================================
-    // 8. INTERACTIVE BIRTHDAY CAKE CANDLES
-    // ==========================================
     const blownCandles = [false, false, false];
 
     window.blowCandle = function (index) {
@@ -1219,9 +1106,6 @@
       document.getElementById('relight-btn').classList.add('hidden');
     };
 
-    // ==========================================
-    // 9. WEB AUDIO API: CLASSIC HAPPY BIRTHDAY MELODY
-    // ==========================================
     let audioCtx = null;
     let isPlayingMelody = false;
     let melodyTimers = [];
@@ -1389,9 +1273,6 @@
       }
     });
 
-    // ==========================================
-    // 10. CONFETTI, RISING BALLOONS & GOLD SPARKLES
-    // ==========================================
     function triggerConfettiBurst() {
       if (typeof confetti === 'function') {
         confetti({
@@ -1523,7 +1404,6 @@
       showToast('كل سنة وإنتِ منورة حياتنا يا Nona & Tota! 🎈🎂💖', '🎉');
     }
 
-    // Subtle floating golden sparkles on canvas
     const canvas = document.getElementById('sparkle-canvas');
     const ctx2d = canvas.getContext('2d');
     let particles = [];
@@ -1567,9 +1447,6 @@
       initDataLayer();
     });
 
-    // ==========================================
-    // 11. MODALS, FILTERS & SHARE LINK
-    // ==========================================
     const wishModal = document.getElementById('wish-modal');
 
     window.openWishModal = function () {
