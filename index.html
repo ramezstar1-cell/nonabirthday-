@@ -325,16 +325,6 @@
 
       <div class="flex items-center gap-2">
         <button
-          id="owner-edit-toggle-btn"
-          type="button"
-          title="تفعيل أو إيقاف وضع التعديل الخاص بك"
-          class="p-2.5 rounded-full bg-cream-200/80 hover:bg-champagne-300/60 text-plum-800 border border-champagne-300 transition active:scale-95 flex items-center gap-1.5 text-xs font-semibold"
-        >
-          <span id="owner-edit-icon" class="text-sm">🔒</span>
-          <span class="hidden md:inline" id="owner-edit-label">تعديل (لي فقط)</span>
-        </button>
-
-        <button
           id="music-toggle-btn"
           type="button"
           title="تشغيل/إيقاف موسيقى عيد الميلاد"
@@ -466,7 +456,7 @@
         <button
           id="suggest-song-shortcut-btn"
           type="button"
-          onclick="openCreateWishModal()"
+          onclick="openWishModal()"
           class="w-full py-3 px-4 rounded-2xl bg-plum-900 hover:bg-plum-800 text-cream-50 border border-champagne-400 transition active:scale-95 flex items-center justify-center gap-2 text-xs sm:text-sm font-bold shadow-sm"
         >
           <span>🎶</span>
@@ -716,7 +706,7 @@
         </p>
         <button
           type="button"
-          onclick="openCreateWishModal()"
+          onclick="openWishModal()"
           class="px-6 py-3 rounded-2xl bg-gradient-to-l from-plum-800 to-roseblush-600 text-white text-sm font-bold hover:from-plum-900 hover:to-roseblush-600 shadow-md transition active:scale-95"
         >
           اكتب أول تهنئة دلوقتي ✍️❤️
@@ -744,13 +734,13 @@
       </button>
 
       <div class="text-center mb-6">
-        <span id="modal-badge" class="inline-block px-3 py-1 rounded-full bg-roseblush-100 text-roseblush-600 text-xs font-bold mb-2">
+        <span class="inline-block px-3 py-1 rounded-full bg-roseblush-100 text-roseblush-600 text-xs font-bold mb-2">
           ذكرى تفضل طول العمر ❤️
         </span>
-        <h3 id="modal-heading" class="font-amiri text-2xl sm:text-3xl font-bold text-plum-900">
+        <h3 class="font-amiri text-2xl sm:text-3xl font-bold text-plum-900">
           اكتب تهنئتك لماما فاطمة 💖
         </h3>
-        <p id="modal-subheading" class="text-xs sm:text-sm text-plum-700 mt-1">
+        <p class="text-xs sm:text-sm text-plum-700 mt-1">
           رسالتك هتدخل جوه ظرف أنيق وتظهر فوراً على الحائط 💕
         </p>
       </div>
@@ -886,7 +876,7 @@
           type="submit"
           class="w-full py-3.5 rounded-2xl bg-gradient-to-l from-plum-800 to-roseblush-600 hover:from-plum-900 hover:to-roseblush-600 text-white font-bold text-base shadow-lg transition active:scale-95 flex items-center justify-center gap-2"
         >
-          <span id="submit-btn-text">إرسال الظرف للحائط ❤️</span>
+          <span>إرسال الظرف للحائط ❤️</span>
           <span>✨</span>
         </button>
       </form>
@@ -917,15 +907,12 @@
   <!-- Firebase Realtime Database & Application Logic -->
   <script type="module">
     import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js';
-    import { getDatabase, ref, push, onValue, runTransaction, update } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js';
+    import { getDatabase, ref, push, onValue, runTransaction } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js';
 
     const TARGET_BIRTHDAY = new Date('2026-12-15T00:00:00');
-    const OWNER_EDIT_PIN = '1512'; // الكود الخاص بيك لتفعيل زر التعديل
-    let isOwnerEditUnlocked = false;
     let isPreviewCelebration = false;
     let currentFilter = 'all';
     let compressedPhotoBase64 = null;
-    let editingWishId = null;
     let allWishes = [];
     let openedEnvelopeIds = new Set();
     let justOpenedId = null;
@@ -963,34 +950,6 @@
         setTimeout(() => toast.remove(), 300);
       }, 3600);
     }
-
-    function updateOwnerEditUI() {
-      const iconEl = document.getElementById('owner-edit-icon');
-      const labelEl = document.getElementById('owner-edit-label');
-      if (iconEl) iconEl.textContent = isOwnerEditUnlocked ? '🔓' : '🔒';
-      if (labelEl) labelEl.textContent = isOwnerEditUnlocked ? 'التعديل مفعل' : 'تعديل (لي فقط)';
-    }
-
-    document.getElementById('owner-edit-toggle-btn').addEventListener('click', () => {
-      if (isOwnerEditUnlocked) {
-        isOwnerEditUnlocked = false;
-        updateOwnerEditUI();
-        renderWishes();
-        showToast('تم إخفاء أزرار التعديل 🔒', '🔒');
-        return;
-      }
-
-      const entered = window.prompt('أدخل كود التعديل الخاص بك:');
-      if (entered === null) return;
-      if (entered.trim() === OWNER_EDIT_PIN) {
-        isOwnerEditUnlocked = true;
-        updateOwnerEditUI();
-        renderWishes();
-        showToast('تم تفعيل وضع التعديل لك 🔓✏️', '✅');
-      } else {
-        showToast('الكود غير صحيح', '⚠️');
-      }
-    });
 
     window.fillSenderPreset = function (val) {
       const input = document.getElementById('sender-name');
@@ -1166,7 +1125,6 @@
                   photoData: data.photoData || null,
                   hearts: typeof data.hearts === 'number' ? data.hearts : 1,
                   createdAtMs: typeof data.createdAtMs === 'number' ? data.createdAtMs : Date.now(),
-                  updatedAtMs: typeof data.updatedAtMs === 'number' ? data.updatedAtMs : null,
                 });
               });
             }
@@ -1265,16 +1223,6 @@
           const dateLabel = formatArabicDate(wish.createdAtMs);
           const variedHeart = heartPool[idx % heartPool.length];
 
-          const closedEditBtn = isOwnerEditUnlocked
-            ? `<button
-                type="button"
-                onclick="event.stopPropagation(); openEditWishModal('${wish.id}')"
-                class="px-2.5 py-1 rounded-full bg-white/90 hover:bg-champagne-300/50 text-plum-900 font-bold border border-champagne-300 transition"
-              >
-                تعديل ✏️
-              </button>`
-            : '';
-
           if (!isOpened) {
             return `
               <div onclick="openEnvelope('${wish.id}', this)" class="envelope-closed break-inside-avoid mb-6">
@@ -1303,7 +1251,7 @@
 
                   <div class="mt-3 pt-2.5 border-t border-champagne-300/40 flex items-center justify-between text-[11px] text-plum-700/80">
                     <span>${wish.photoData ? '📷 يحتوي على صورة' : '💌 رسالة مكتوبة'}</span>
-                    ${closedEditBtn}
+                    <span>${wish.songUrl ? '🎶 مع أغنية' : '❤️'}</span>
                   </div>
                 </div>
               </div>
@@ -1344,16 +1292,6 @@
           `
             : '';
 
-          const openEditBtn = isOwnerEditUnlocked
-            ? `<button
-                type="button"
-                onclick="openEditWishModal('${wish.id}')"
-                class="px-3 py-1.5 rounded-full bg-cream-200/80 hover:bg-champagne-300/60 text-plum-900 text-xs font-bold transition active:scale-95"
-              >
-                تعديل الرسالة ✏️
-              </button>`
-            : `<span></span>`;
-
           return `
             <article class="polaroid-card break-inside-avoid p-5 mb-6 flex flex-col justify-between ${isJustOpened ? 'letter-reveal-anim' : ''}">
               <div>
@@ -1364,7 +1302,7 @@
                     </div>
                     <div>
                       <h3 class="font-bold text-sm text-plum-900 leading-snug">${safeName} ${variedHeart}</h3>
-                      <span class="text-[11px] text-champagne-600">${dateLabel}${wish.updatedAtMs ? ' • تم التعديل' : ''}</span>
+                      <span class="text-[11px] text-champagne-600">${dateLabel}</span>
                     </div>
                   </div>
 
@@ -1393,7 +1331,9 @@
               </div>
 
               <div class="mt-4 pt-3 border-t border-cream-200 flex items-center justify-between gap-2">
-                ${openEditBtn}
+                <span class="text-[11px] text-champagne-600 font-semibold">
+                  ذكرى مرسلة لـ فاطمة ${variedHeart}
+                </span>
 
                 <button
                   type="button"
@@ -1485,13 +1425,12 @@
     wishForm.addEventListener('submit', async (e) => {
       e.preventDefault();
 
-      if (!wishesDbRef || !db) {
+      if (!wishesDbRef) {
         showToast('برجاء الانتظار لحظة حتى يكتمل الاتصال بقاعدة البيانات...', '⏳');
         return;
       }
 
       const submitBtn = document.getElementById('submit-wish-btn');
-      const submitBtnText = document.getElementById('submit-btn-text');
       const senderName = document.getElementById('sender-name').value.trim();
       const message = document.getElementById('wish-message').value.trim();
       const songUrl = sanitizeSongUrl(document.getElementById('wish-song-url').value);
@@ -1500,41 +1439,30 @@
       if (!senderName || !message) return;
 
       submitBtn.disabled = true;
-      submitBtnText.textContent = editingWishId ? 'جاري حفظ التعديل...' : 'جاري إدخال الظرف للحائط...';
+      submitBtn.innerHTML = '<span>جاري إدخال الظرف للحائط...</span><span>⏳</span>';
 
       try {
-        if (editingWishId) {
-          const targetRef = ref(db, `birthday_wishes/${editingWishId}`);
-          await update(targetRef, {
-            senderName,
-            nickname,
-            message,
-            songUrl: songUrl || null,
-            photoData: compressedPhotoBase64 || null,
-            updatedAtMs: Date.now(),
-          });
-          closeWishModal();
-          showToast('تم تعديل الرسالة وحفظها بنجاح ✏️❤️', '✅');
-        } else {
-          await push(wishesDbRef, {
-            senderName,
-            nickname,
-            message,
-            songUrl: songUrl || null,
-            photoData: compressedPhotoBase64 || null,
-            hearts: 1,
-            createdAtMs: Date.now(),
-          });
-          closeWishModal();
-          triggerConfettiBurst();
-          showToast('تمت إضافة رسالتك جوه ظرف جديد على الحائط! ✉️💖', '🎉');
-        }
+        await push(wishesDbRef, {
+          senderName,
+          nickname,
+          message,
+          songUrl: songUrl || null,
+          photoData: compressedPhotoBase64 || null,
+          hearts: 1,
+          createdAtMs: Date.now(),
+        });
+
+        closeWishModal();
+        wishForm.reset();
+        setPhotoPreview(null);
+        triggerConfettiBurst();
+        showToast('تمت إضافة رسالتك جوه ظرف جديد على الحائط! ✉️💖', '🎉');
       } catch (err) {
-        console.error('Error saving wish:', err);
-        showToast('حدث خطأ أثناء الحفظ، تأكد من حجم الصورة وحاول مرة أخرى', '⚠️');
+        console.error('Error adding wish:', err);
+        showToast('حدث خطأ أثناء الإرسال، تأكد من حجم الصورة وحاول مرة أخرى', '⚠️');
       } finally {
         submitBtn.disabled = false;
-        submitBtnText.textContent = editingWishId ? 'حفظ التعديلات ✏️' : 'إرسال الظرف للحائط ❤️';
+        submitBtn.innerHTML = '<span>إرسال الظرف للحائط ❤️</span><span>✨</span>';
       }
     });
 
@@ -2003,49 +1931,17 @@
 
     const wishModal = document.getElementById('wish-modal');
 
-    window.openCreateWishModal = function () {
-      editingWishId = null;
-      wishForm.reset();
-      setPhotoPreview(null);
-      document.getElementById('modal-badge').textContent = 'ذكرى تفضل طول العمر ❤️';
-      document.getElementById('modal-heading').textContent = 'اكتب تهنئتك لماما فاطمة 💖';
-      document.getElementById('modal-subheading').textContent = 'رسالتك هتدخل جوه ظرف أنيق وتظهر فوراً على الحائط 💕';
-      document.getElementById('submit-btn-text').textContent = 'إرسال الظرف للحائط ❤️';
-      wishModal.classList.remove('hidden');
-      wishModal.classList.add('flex');
-    };
-
-    window.openEditWishModal = function (wishId) {
-      if (!isOwnerEditUnlocked) return;
-      const wish = allWishes.find((w) => w.id === wishId);
-      if (!wish) return;
-
-      editingWishId = wish.id;
-      document.getElementById('sender-name').value = wish.senderName || '';
-      document.getElementById('wish-message').value = wish.message || '';
-      document.getElementById('wish-song-url').value = wish.songUrl || '';
-
-      const radio = document.querySelector(`input[name="nickname"][value="${wish.nickname}"]`);
-      if (radio) radio.checked = true;
-
-      setPhotoPreview(wish.photoData || null);
-
-      document.getElementById('modal-badge').textContent = 'تعديل رسالة موجودة ✏️';
-      document.getElementById('modal-heading').textContent = 'عدّل رسالتك لماما فاطمة 💖';
-      document.getElementById('modal-subheading').textContent = 'التعديلات هتتحفظ وتظهر للجميع فوراً 💕';
-      document.getElementById('submit-btn-text').textContent = 'حفظ التعديلات ✏️';
-
+    window.openWishModal = function () {
       wishModal.classList.remove('hidden');
       wishModal.classList.add('flex');
     };
 
     window.closeWishModal = function () {
-      editingWishId = null;
       wishModal.classList.add('hidden');
       wishModal.classList.remove('flex');
     };
 
-    document.getElementById('open-modal-btn').addEventListener('click', openCreateWishModal);
+    document.getElementById('open-modal-btn').addEventListener('click', openWishModal);
     document.getElementById('close-modal-btn').addEventListener('click', closeWishModal);
     wishModal.addEventListener('click', (e) => {
       if (e.target === wishModal) closeWishModal();
