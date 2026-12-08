@@ -260,9 +260,6 @@
     class="fixed top-5 left-1/2 -translate-x-1/2 z-50 flex flex-col items-center gap-2 pointer-events-none w-11/12 max-w-md"
   ></div>
 
-  <!-- مشغل أغنية حقيقي لها -->
-  <audio id="real-song-player" loop preload="metadata"></audio>
-
   <header class="sticky top-0 z-30 backdrop-blur-md bg-cream-50/85 border-b border-champagne-300/60">
     <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between gap-2">
       <div class="flex items-center gap-2.5">
@@ -342,18 +339,17 @@
       </p>
 
       <p class="max-w-2xl mx-auto text-plum-800/90 text-base sm:text-lg leading-relaxed mb-8 font-tajawal">
-        عملنالك المكان ده مخصوص عشان نجمع فيه كل حبنا وذكرياتنا وصورنا معاكي.. كل واحد بيحبك يقدر يسيبلك هنا كلمة من قلبه وصورة تفضل ذكرى حلوة لحد ما نحتفل بيكي يوم
+        عملنالك المكان ده مخصوص عشان نجمع فيه كل حبنا وذكرياتنا وصورنا معاكي.. كل واحد بيحبك يقدر يسيبلك هنا كلمة من قلبه، صورة حلوة، أو لينك أغنية بتعبرله عن حبه لحد ما نحتفل بيكي يوم
         <span class="font-bold text-plum-900 underline decoration-champagne-500 decoration-2 underline-offset-4">١٥ ديسمبر</span> 🤍
       </p>
 
-      <!-- خانات التفاعل الخاصة بماما فاطمة: تاكل، تشرب، وأغنية لها -->
+      <!-- خانات التفاعل الخاصة بماما فاطمة: تاكل، تشرب، واقتراحات الأغاني -->
       <div class="max-w-3xl mx-auto mb-8 rounded-3xl bg-white/90 border border-champagne-300 p-4 sm:p-6 shadow-sm">
         <div class="text-xs sm:text-sm font-bold text-plum-900 mb-4">
           ✨ ركن دلع Nona &amp; Tota الخاص ❤️
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-          <!-- خانة تاكل -->
           <button
             id="eat-treat-btn"
             type="button"
@@ -364,7 +360,6 @@
             <span class="text-[11px] text-roseblush-600 font-semibold">أحلى أكل وحلويات لست الكل</span>
           </button>
 
-          <!-- خانة تشرب -->
           <button
             id="drink-treat-btn"
             type="button"
@@ -375,20 +370,20 @@
             <span class="text-[11px] text-champagne-600 font-semibold">قهوة، شاي، أو عصير فريش</span>
           </button>
 
-          <!-- خانة أغنية لها -->
           <button
-            id="her-song-btn"
+            id="suggest-song-shortcut-btn"
             type="button"
+            onclick="openWishModal()"
             class="group p-4 rounded-2xl bg-plum-900 hover:bg-plum-800 text-cream-50 border border-champagne-400 transition active:scale-95 flex flex-col items-center justify-center gap-1.5 text-center shadow-sm"
           >
-            <span id="her-song-icon" class="text-2xl group-hover:scale-110 transition">🎶</span>
-            <span id="her-song-title" class="font-bold text-sm text-champagne-300">أغنية لها 💕</span>
-            <span id="her-song-sub" class="text-[11px] text-cream-200">اضغطي لتشغيل الأغنية</span>
+            <span class="text-2xl group-hover:scale-110 transition">🎶</span>
+            <span class="font-bold text-sm text-champagne-300">حط أغنية تعبّر ليها 💕</span>
+            <span class="text-[11px] text-cream-200">كل واحد يسيب لينك أغنية من اختياره</span>
           </button>
         </div>
 
         <p id="treat-status-message" class="mt-3 text-xs sm:text-sm font-bold text-plum-800 min-h-[1.5rem]">
-          اختاري أي خانة وشوفي المفاجآت والقلوب 🤍
+          اختاري أكل أو شرب أو اضغطي على "حط أغنية تعبّر ليها" عشان كل واحد يسيب أغنيته المفضلة 🤍
         </p>
       </div>
 
@@ -632,7 +627,7 @@
           اكتب تهنئتك لماما فاطمة 💖
         </h3>
         <p class="text-xs sm:text-sm text-plum-700 mt-1">
-          رسالتك وصورتك هيظهروا فوراً على الحائط لكل العيلة والصحاب 💕
+          رسالتك وصورتك وأغنيتك هيظهروا فوراً على الحائط لكل العيلة والصحاب 💕
         </p>
       </div>
 
@@ -706,6 +701,21 @@
             placeholder="اكتب كل اللي في قلبك لـ Nona & Tota..."
             class="w-full px-4 py-3 rounded-xl bg-white border border-champagne-300 focus:border-plum-700 focus:ring-2 focus:ring-plum-700/20 outline-none text-sm text-plum-900 leading-relaxed resize-none"
           ></textarea>
+        </div>
+
+        <div>
+          <label for="wish-song-url" class="block text-sm font-bold text-plum-900 mb-1.5">
+            مقترح أغنية تعبّر ليها (اختياري) 🎶❤️
+          </label>
+          <input
+            id="wish-song-url"
+            type="url"
+            placeholder="حط لينك أغنية (يوتيوب، سبوتيفاي، أنغامي...) https://..."
+            class="w-full px-4 py-3 rounded-xl bg-white border border-champagne-300 focus:border-plum-700 focus:ring-2 focus:ring-plum-700/20 outline-none text-sm text-plum-900"
+          />
+          <span class="block text-[11px] text-champagne-600 mt-1">
+            اختياري — لو حطيت لينك أغنية هتظهر كزرار "اسمع الأغنية 🎶" جوه كارت التهنئة بتاعك 💕
+          </span>
         </div>
 
         <div>
@@ -788,10 +798,6 @@
     import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js';
     import { getDatabase, ref, push, onValue, runTransaction } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js';
 
-    // حط هنا رابط الأغنية الحقيقي (مثلاً "./nona-song.mp3" بعد رفعه لـ GitHub أو رابط mp3 مباشر)
-    const REAL_SONG_URL = "";
-    const REAL_SONG_NAME = "أغنية خاصة لماما فاطمة";
-
     const TARGET_BIRTHDAY = new Date('2026-12-15T00:00:00');
     let isPreviewCelebration = false;
     let currentFilter = 'all';
@@ -840,7 +846,19 @@
       }
     };
 
-    // تأثير طاير للقلوب والأكل/المشروبات عند الضغط
+    function sanitizeSongUrl(rawUrl) {
+      if (!rawUrl || typeof rawUrl !== 'string') return '';
+      const trimmed = rawUrl.trim();
+      if (!trimmed) return '';
+      try {
+        const parsed = new URL(trimmed);
+        if (parsed.protocol === 'https:' || parsed.protocol === 'http:') {
+          return parsed.href;
+        }
+      } catch {}
+      return '';
+    }
+
     function spawnTreatEffect(emojis, originEl) {
       const rect = originEl ? originEl.getBoundingClientRect() : { left: window.innerWidth / 2, top: window.innerHeight / 2, width: 60 };
       for (let i = 0; i < 8; i++) {
@@ -896,7 +914,7 @@
         wishesDbRef = ref(db, 'birthday_wishes');
 
         syncDot.className = 'w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse';
-        syncText.textContent = 'الحائط متصل ومباشر — أي تهنئة أو صورة بتتبعت بتظهر فوراً لكل اللي معاهم اللينك ❤️';
+        syncText.textContent = 'الحائط متصل ومباشر — أي تهنئة أو صورة أو أغنية بتتبعت بتظهر فوراً لكل اللي معاهم اللينك ❤️';
 
         onValue(
           wishesDbRef,
@@ -912,6 +930,7 @@
                   senderName: data.senderName || 'محب لـ ماما فاطمة ❤️',
                   nickname: data.nickname || 'Nona',
                   message: data.message || '',
+                  songUrl: sanitizeSongUrl(data.songUrl || ''),
                   photoData: data.photoData || null,
                   hearts: typeof data.hearts === 'number' ? data.hearts : 1,
                   createdAtMs: typeof data.createdAtMs === 'number' ? data.createdAtMs : Date.now(),
@@ -1028,6 +1047,23 @@
           `
             : '';
 
+          const songBlock = wish.songUrl
+            ? `
+            <div class="mt-3">
+              <a
+                href="${escapeHTML(wish.songUrl)}"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-cream-200/80 hover:bg-champagne-300/60 text-plum-900 border border-champagne-300 text-xs font-bold transition"
+              >
+                <span>🎶</span>
+                <span>أغنية مختارة لـ ${safeNick} ${variedHeart}</span>
+                <span>↗</span>
+              </a>
+            </div>
+          `
+            : '';
+
           return `
             <article class="polaroid-card break-inside-avoid p-5 mb-6 flex flex-col justify-between">
               <div>
@@ -1052,6 +1088,8 @@
                 <p class="font-tajawal text-plum-900/95 text-sm sm:text-base leading-relaxed whitespace-pre-line">
                   “${safeMsg}”
                 </p>
+
+                ${songBlock}
               </div>
 
               <div class="mt-4 pt-3 border-t border-cream-200 flex items-center justify-between">
@@ -1149,6 +1187,7 @@
       const submitBtn = document.getElementById('submit-wish-btn');
       const senderName = document.getElementById('sender-name').value.trim();
       const message = document.getElementById('wish-message').value.trim();
+      const songUrl = sanitizeSongUrl(document.getElementById('wish-song-url').value);
       const nickname = document.querySelector('input[name="nickname"]:checked')?.value || 'Nona';
 
       if (!senderName || !message) return;
@@ -1161,6 +1200,7 @@
           senderName,
           nickname,
           message,
+          songUrl: songUrl || null,
           photoData: compressedPhotoBase64 || null,
           hearts: 1,
           createdAtMs: Date.now(),
@@ -1225,7 +1265,7 @@
 
       const days = Math.floor(diff / (1000 * 60 * 60 * 24));
       const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
-      const minutes = Math.floor((diff / (1000 / 60)) % 60);
+      const minutes = Math.floor((diff / (1000 * 60)) % 60);
       const seconds = Math.floor((diff / 1000) % 60);
 
       document.getElementById('cd-days').textContent = String(days).padStart(2, '0');
@@ -1305,54 +1345,6 @@
       document.getElementById('relight-btn').classList.add('hidden');
     };
 
-    // تشغيل أغنية حقيقية لها
-    const realSongPlayer = document.getElementById('real-song-player');
-    const herSongBtn = document.getElementById('her-song-btn');
-    const herSongIcon = document.getElementById('her-song-icon');
-    const herSongTitle = document.getElementById('her-song-title');
-    const herSongSub = document.getElementById('her-song-sub');
-    let isRealSongPlaying = false;
-
-    if (REAL_SONG_URL) {
-      realSongPlayer.src = REAL_SONG_URL;
-    }
-
-    function stopRealSong() {
-      realSongPlayer.pause();
-      isRealSongPlaying = false;
-      herSongIcon.textContent = '🎶';
-      herSongTitle.textContent = 'أغنية لها 💕';
-      herSongSub.textContent = 'اضغطي لتشغيل الأغنية';
-    }
-
-    herSongBtn.addEventListener('click', () => {
-      if (!REAL_SONG_URL) {
-        spawnTreatEffect(['🎶', '❤️', '💖', '💕'], herSongBtn);
-        treatMsg.textContent = 'حط رابط ملف الأغنية (مثلاً ./song.mp3) جوه REAL_SONG_URL في الكود عشان تشتغل بجد 🎶❤️';
-        showToast('أضف رابط الأغنية جوه REAL_SONG_URL في الكود الأول 🎶', '🎧');
-        return;
-      }
-
-      if (!isRealSongPlaying) {
-        stopBirthdayMelody();
-        realSongPlayer.play().then(() => {
-          isRealSongPlaying = true;
-          herSongIcon.textContent = '⏸️';
-          herSongTitle.textContent = 'شغالة دلوقتي ❤️';
-          herSongSub.textContent = REAL_SONG_NAME;
-          treatMsg.textContent = `🎶 بتشتغل دلوقتي: ${REAL_SONG_NAME} لماما فاطمة ❤️`;
-          spawnTreatEffect(['🎶', '❤️', '💖', '💕', '🎵'], herSongBtn);
-          triggerConfettiBurst();
-        }).catch(() => {
-          showToast('تعذر تشغيل الأغنية، تأكد من الرابط أو صيغة الملف', '⚠️');
-        });
-      } else {
-        stopRealSong();
-        treatMsg.textContent = 'تم إيقاف الأغنية مؤقتاً 💕';
-        showToast('تم إيقاف الأغنية', '⏸️');
-      }
-    });
-
     let audioCtx = null;
     let isPlayingMelody = false;
     let melodyTimers = [];
@@ -1416,10 +1408,6 @@
       if (isPlayingMelody) {
         stopBirthdayMelody();
         return;
-      }
-
-      if (isRealSongPlaying) {
-        stopRealSong();
       }
 
       try {
@@ -1750,7 +1738,7 @@
     async function shareBirthdayLink() {
       const url = window.location.href;
       const shareText =
-        'بنجمع ذكريات وتهاني لعيد ميلاد ماما فاطمة (Nona & Tota) يوم ١٥/١٢! ادخل اكتب تهنئتك وارفع صورتك معاها هنا 🎂💖:';
+        'بنجمع ذكريات وتهاني وأغاني لعيد ميلاد ماما فاطمة (Nona & Tota) يوم ١٥/١٢! ادخل اكتب تهنئتك وارفع صورتك أو أغنية بتعبرلها هنا 🎂💖:';
 
       if (navigator.share) {
         try {
