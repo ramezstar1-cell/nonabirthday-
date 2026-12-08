@@ -343,47 +343,81 @@
         <span class="font-bold text-plum-900 underline decoration-champagne-500 decoration-2 underline-offset-4">١٥ ديسمبر</span> 🤍
       </p>
 
-      <!-- خانات التفاعل الخاصة بماما فاطمة: تاكل، تشرب، واقتراحات الأغاني -->
+      <!-- ركن دلع Nona & Tota: المشروبات واقتراحات الأغاني -->
       <div class="max-w-3xl mx-auto mb-8 rounded-3xl bg-white/90 border border-champagne-300 p-4 sm:p-6 shadow-sm">
-        <div class="text-xs sm:text-sm font-bold text-plum-900 mb-4">
+        <div class="text-xs sm:text-sm font-bold text-plum-900 mb-3">
           ✨ ركن دلع Nona &amp; Tota الخاص ❤️
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+        <p class="text-xs sm:text-sm font-bold text-roseblush-600 mb-3">
+          تشربي إيه يروق مزاجك النهاردة؟ 🥤🍵💖
+        </p>
+
+        <div class="grid grid-cols-2 sm:grid-cols-5 gap-2 mb-4">
           <button
-            id="eat-treat-btn"
+            id="drink-green-tea-btn"
             type="button"
-            class="group p-4 rounded-2xl bg-roseblush-100/80 hover:bg-roseblush-200/80 border border-roseblush-200 transition active:scale-95 flex flex-col items-center justify-center gap-1.5 text-center"
+            onclick="chooseDrink('green-tea', this)"
+            class="p-2.5 rounded-2xl bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-plum-900 text-xs font-bold transition active:scale-95 flex flex-col items-center gap-1"
           >
-            <span class="text-2xl group-hover:scale-110 transition">🍰</span>
-            <span class="font-bold text-sm text-plum-900">تاكل إيه النهاردة؟ ❤️</span>
-            <span class="text-[11px] text-roseblush-600 font-semibold">أحلى أكل وحلويات لست الكل</span>
+            <span class="text-xl">🍵</span>
+            <span>شاي أخضر 💚</span>
           </button>
 
           <button
-            id="drink-treat-btn"
+            id="drink-pepsi-btn"
             type="button"
-            class="group p-4 rounded-2xl bg-cream-200/80 hover:bg-champagne-300/50 border border-champagne-300 transition active:scale-95 flex flex-col items-center justify-center gap-1.5 text-center"
+            onclick="chooseDrink('pepsi', this)"
+            class="p-2.5 rounded-2xl bg-roseblush-100/80 hover:bg-roseblush-200 border border-roseblush-200 text-plum-900 text-xs font-bold transition active:scale-95 flex flex-col items-center gap-1"
           >
-            <span class="text-2xl group-hover:scale-110 transition">☕</span>
-            <span class="font-bold text-sm text-plum-900">تشرب إيه يروق مزاجها؟ 💖</span>
-            <span class="text-[11px] text-champagne-600 font-semibold">قهوة، شاي، أو عصير فريش</span>
+            <span class="text-xl">🥤</span>
+            <span>بيبسي ❤️</span>
           </button>
 
           <button
-            id="suggest-song-shortcut-btn"
+            id="drink-coffee-btn"
             type="button"
-            onclick="openWishModal()"
-            class="group p-4 rounded-2xl bg-plum-900 hover:bg-plum-800 text-cream-50 border border-champagne-400 transition active:scale-95 flex flex-col items-center justify-center gap-1.5 text-center shadow-sm"
+            onclick="chooseDrink('coffee', this)"
+            class="p-2.5 rounded-2xl bg-cream-200/80 hover:bg-champagne-300/60 border border-champagne-300 text-plum-900 text-xs font-bold transition active:scale-95 flex flex-col items-center gap-1"
           >
-            <span class="text-2xl group-hover:scale-110 transition">🎶</span>
-            <span class="font-bold text-sm text-champagne-300">حط أغنية تعبّر ليها 💕</span>
-            <span class="text-[11px] text-cream-200">كل واحد يسيب لينك أغنية من اختياره</span>
+            <span class="text-xl">☕</span>
+            <span>قهوة 💖</span>
+          </button>
+
+          <button
+            id="drink-mint-tea-btn"
+            type="button"
+            onclick="chooseDrink('mint-tea', this)"
+            class="p-2.5 rounded-2xl bg-cream-200/80 hover:bg-champagne-300/60 border border-champagne-300 text-plum-900 text-xs font-bold transition active:scale-95 flex flex-col items-center gap-1"
+          >
+            <span class="text-xl">🌿</span>
+            <span>شاي نعناع 💕</span>
+          </button>
+
+          <button
+            id="drink-juice-btn"
+            type="button"
+            onclick="chooseDrink('juice', this)"
+            class="col-span-2 sm:col-span-1 p-2.5 rounded-2xl bg-roseblush-100/80 hover:bg-roseblush-200 border border-roseblush-200 text-plum-900 text-xs font-bold transition active:scale-95 flex flex-col items-center gap-1"
+          >
+            <span class="text-xl">🍹</span>
+            <span>عصير فريش 🤍</span>
           </button>
         </div>
 
+        <button
+          id="suggest-song-shortcut-btn"
+          type="button"
+          onclick="openWishModal()"
+          class="w-full py-3 px-4 rounded-2xl bg-plum-900 hover:bg-plum-800 text-cream-50 border border-champagne-400 transition active:scale-95 flex items-center justify-center gap-2 text-xs sm:text-sm font-bold shadow-sm"
+        >
+          <span>🎶</span>
+          <span class="text-champagne-300">حط أغنية تعبّر ليها 💕</span>
+          <span class="hidden sm:inline text-cream-200 font-normal">— كل واحد يسيب لينك أغنية من اختياره</span>
+        </button>
+
         <p id="treat-status-message" class="mt-3 text-xs sm:text-sm font-bold text-plum-800 min-h-[1.5rem]">
-          اختاري أكل أو شرب أو اضغطي على "حط أغنية تعبّر ليها" عشان كل واحد يسيب أغنيته المفضلة 🤍
+          اختاري مشروبك المفضل أو اضغطي على "حط أغنية تعبّر ليها" عشان كل واحد يسيب أغنيته ❤️
         </p>
       </div>
 
@@ -423,6 +457,33 @@
         <h2 class="font-amiri text-3xl sm:text-4xl font-bold text-champagne-300 mb-2">
           اتمني أمنية واطفي الشمع يا Nona! 🎂💖
         </h2>
+
+        <!-- سؤال التورتة: كريمة ولا شيكولاتة؟ -->
+        <div class="mb-5 p-3.5 rounded-2xl bg-white/10 border border-champagne-400/40">
+          <p class="text-xs sm:text-sm font-bold text-champagne-300 mb-2.5">
+            تأكلي تورتة كريمة ولا شيكولاتة؟ 🍰🍫❤️
+          </p>
+          <div class="flex items-center justify-center gap-2.5">
+            <button
+              type="button"
+              onclick="selectCakeFlavor('cream', this)"
+              class="px-4 py-2 rounded-xl bg-roseblush-100 hover:bg-roseblush-200 text-plum-900 text-xs sm:text-sm font-bold transition active:scale-95"
+            >
+              كريمة 🍨💖
+            </button>
+            <button
+              type="button"
+              onclick="selectCakeFlavor('chocolate', this)"
+              class="px-4 py-2 rounded-xl bg-champagne-400 hover:bg-champagne-300 text-plum-900 text-xs sm:text-sm font-bold transition active:scale-95"
+            >
+              شيكولاتة 🍫❤️
+            </button>
+          </div>
+          <p id="cake-flavor-feedback" class="text-xs text-cream-200 mt-2 min-h-[1rem]">
+            اختاري اللي نفسك فيه وهنجهزهولك فوراً 💕
+          </p>
+        </div>
+
         <p id="cake-instruction" class="text-cream-200 text-sm mb-6">
           اضغطي على اللهب فوق الشموع عشان تطفيهم وتسمعي تهنئة عيد الميلاد ✨
         </p>
@@ -481,11 +542,17 @@
             </button>
           </div>
 
-          <div class="w-48 sm:w-56 h-14 rounded-t-2xl bg-gradient-to-r from-roseblush-100 via-white to-roseblush-100 border-b-4 border-roseblush-200 shadow-inner flex items-center justify-center relative">
-            <span class="font-playfair font-bold text-plum-800 text-sm tracking-wider">Nona &amp; Tota 💖</span>
+          <div
+            id="cake-tier-top"
+            class="w-48 sm:w-56 h-14 rounded-t-2xl bg-gradient-to-r from-roseblush-100 via-white to-roseblush-100 border-b-4 border-roseblush-200 shadow-inner flex items-center justify-center relative transition-all duration-300"
+          >
+            <span id="cake-tier-top-label" class="font-playfair font-bold text-plum-800 text-sm tracking-wider">Nona &amp; Tota 💖</span>
           </div>
-          <div class="w-60 sm:w-72 h-16 rounded-t-xl rounded-b-2xl bg-gradient-to-r from-champagne-300 via-champagne-400 to-champagne-300 shadow-lg flex items-center justify-center border-t-2 border-white">
-            <span class="font-amiri font-bold text-plum-900 text-lg">كل عام وأنتِ بخير ❤️</span>
+          <div
+            id="cake-tier-bottom"
+            class="w-60 sm:w-72 h-16 rounded-t-xl rounded-b-2xl bg-gradient-to-r from-champagne-300 via-champagne-400 to-champagne-300 shadow-lg flex items-center justify-center border-t-2 border-white transition-all duration-300"
+          >
+            <span id="cake-tier-bottom-label" class="font-amiri font-bold text-plum-900 text-lg">كل عام وأنتِ بخير ❤️</span>
           </div>
           <div class="w-72 sm:w-80 h-3 rounded-full bg-cream-200/90 shadow-md mt-0.5"></div>
         </div>
@@ -861,7 +928,7 @@
 
     function spawnTreatEffect(emojis, originEl) {
       const rect = originEl ? originEl.getBoundingClientRect() : { left: window.innerWidth / 2, top: window.innerHeight / 2, width: 60 };
-      for (let i = 0; i < 8; i++) {
+      for (let i = 0; i < 9; i++) {
         const el = document.createElement('div');
         el.className = 'treat-effect-item';
         el.textContent = emojis[i % emojis.length];
@@ -872,37 +939,100 @@
       }
     }
 
-    const eatBtn = document.getElementById('eat-treat-btn');
-    const drinkBtn = document.getElementById('drink-treat-btn');
     const treatMsg = document.getElementById('treat-status-message');
 
-    const eatOptions = [
-      'أحلى قطعة جاتوه وكيك لماما فاطمة.. بالهنا والشفا وصحة وعافية ❤️🍰',
-      'أكلة بيتي حلوة ومنيو مخصوص لـ Nona & Tota.. ربنا يديم الصحة 💖🍽️',
-      'شوكولاتة وحلويات لست الكل.. دايماً منورة حياتنا 💕🍫'
-    ];
+    const drinkCatalog = {
+      'green-tea': {
+        msg: 'أحلى كوباية شاي أخضر دافي ومهدئ لـ Nona.. صحة وعافية 💚🍵❤️',
+        toast: 'شاي أخضر بالهنا والشفا يا ست الكل 💚',
+        emojis: ['🍵', '💚', '❤️', '💖', '✨'],
+      },
+      pepsi: {
+        msg: 'أحلى بيبسي ساقع ومنعش لـ Tota.. بالهنا والسرور ❤️🥤💖',
+        toast: 'بيبسي ساقع يا Nona.. بالهنا ❤️',
+        emojis: ['🥤', '❤️', '💖', '💕', '🎉'],
+      },
+      coffee: {
+        msg: 'أحلى فنجان قهوة مظبوط لـ Nona يروق البال ❤️☕💖',
+        toast: 'فنجان القهوة جاهز يا ست الكل ☕❤️',
+        emojis: ['☕', '💖', '❤️', '💕', '✨'],
+      },
+      'mint-tea': {
+        msg: 'شاي بالنعناع الطازج لست الكل.. راحة وروقان 💕🌿❤️',
+        toast: 'شاي نعناع يروق المزاج يا Nona 🌿💖',
+        emojis: ['🌿', '🍵', '💕', '❤️', '🤍'],
+      },
+      juice: {
+        msg: 'عصير فريش ومثلج لـ Tota.. ألف هنا وصحة على قلبك 🤍🍹💖',
+        toast: 'عصير فريش لأحلى Nona 🍹❤️',
+        emojis: ['🍹', '🤍', '💖', '❤️', '🍓'],
+      },
+    };
 
-    const drinkOptions = [
-      'أحلى فنجان قهوة مظبوط لـ Nona يروق البال ❤️☕',
-      'كوباية شاي بالنعناع أو مشروب دافي لست الكل.. بالهنا 💖🍵',
-      'عصير فريش ومنعش لـ Tota.. ألف هنا وصحة 🤍🥤'
-    ];
-
-    eatBtn.addEventListener('click', () => {
-      const picked = eatOptions[Math.floor(Math.random() * eatOptions.length)];
-      treatMsg.textContent = picked;
-      spawnTreatEffect(['🍰', '❤️', '🍫', '💖', '🍓'], eatBtn);
+    window.chooseDrink = function (drinkKey, btnEl) {
+      const item = drinkCatalog[drinkKey];
+      if (!item) return;
+      treatMsg.textContent = item.msg;
+      spawnTreatEffect(item.emojis, btnEl);
       triggerConfettiBurst();
-      showToast('بالهنا والشفا يا ست الكل ❤️', '🍰');
-    });
+      showToast(item.toast, item.emojis[0]);
+    };
 
-    drinkBtn.addEventListener('click', () => {
-      const picked = drinkOptions[Math.floor(Math.random() * drinkOptions.length)];
-      treatMsg.textContent = picked;
-      spawnTreatEffect(['☕', '💖', '🍵', '💕', '🥂'], drinkBtn);
-      triggerConfettiBurst();
-      showToast('ألف هنا وصحة على قلبك يا Nona 💖', '☕');
-    });
+    window.selectCakeFlavor = function (flavor, btnEl) {
+      const topTier = document.getElementById('cake-tier-top');
+      const bottomTier = document.getElementById('cake-tier-bottom');
+      const topLabel = document.getElementById('cake-tier-top-label');
+      const bottomLabel = document.getElementById('cake-tier-bottom-label');
+      const feedback = document.getElementById('cake-flavor-feedback');
+
+      if (flavor === 'chocolate') {
+        if (topTier) {
+          topTier.className =
+            'w-48 sm:w-56 h-14 rounded-t-2xl bg-gradient-to-r from-[#5A2D1C] via-[#7A412A] to-[#5A2D1C] border-b-4 border-[#3E1D11] shadow-inner flex items-center justify-center relative transition-all duration-300';
+        }
+        if (bottomTier) {
+          bottomTier.className =
+            'w-60 sm:w-72 h-16 rounded-t-xl rounded-b-2xl bg-gradient-to-r from-[#3E1D11] via-[#5A2D1C] to-[#3E1D11] shadow-lg flex items-center justify-center border-t-2 border-[#A6684E] transition-all duration-300';
+        }
+        if (topLabel) {
+          topLabel.className = 'font-playfair font-bold text-[#FFE4C4] text-sm tracking-wider';
+          topLabel.textContent = 'Chocolate Nona 🍫💖';
+        }
+        if (bottomLabel) {
+          bottomLabel.className = 'font-amiri font-bold text-[#FFE4C4] text-lg';
+          bottomLabel.textContent = 'أحلى تورتة شيكولاتة لست الكل ❤️';
+        }
+        if (feedback) {
+          feedback.textContent = 'اختارت شيكولاتة 🍫❤️.. تورتة شيكولاتة غنية مخصوص لماما فاطمة!';
+        }
+        spawnTreatEffect(['🍫', '❤️', '🍰', '💖'], btnEl);
+        triggerConfettiBurst();
+        showToast('تورتة شيكولاتة بالهنا والشفا يا Nona 🍫❤️', '🍫');
+      } else {
+        if (topTier) {
+          topTier.className =
+            'w-48 sm:w-56 h-14 rounded-t-2xl bg-gradient-to-r from-roseblush-100 via-white to-roseblush-100 border-b-4 border-roseblush-200 shadow-inner flex items-center justify-center relative transition-all duration-300';
+        }
+        if (bottomTier) {
+          bottomTier.className =
+            'w-60 sm:w-72 h-16 rounded-t-xl rounded-b-2xl bg-gradient-to-r from-champagne-300 via-champagne-400 to-champagne-300 shadow-lg flex items-center justify-center border-t-2 border-white transition-all duration-300';
+        }
+        if (topLabel) {
+          topLabel.className = 'font-playfair font-bold text-plum-800 text-sm tracking-wider';
+          topLabel.textContent = 'Cream Nona 🍨💖';
+        }
+        if (bottomLabel) {
+          bottomLabel.className = 'font-amiri font-bold text-plum-900 text-lg';
+          bottomLabel.textContent = 'أحلى تورتة كريمة لست الكل ❤️';
+        }
+        if (feedback) {
+          feedback.textContent = 'اختارت كريمة 🍨💖.. تورتة كريمة ناعمة وحلوة مخصوص لماما فاطمة!';
+        }
+        spawnTreatEffect(['🍨', '💖', '🍰', '❤️'], btnEl);
+        triggerConfettiBurst();
+        showToast('تورتة كريمة بالهنا والشفا يا Nona 🍨💖', '🍰');
+      }
+    };
 
     function initDataLayer() {
       const syncDot = document.getElementById('sync-dot');
