@@ -108,8 +108,58 @@
     }
 
     .polaroid-card:hover {
-      transform: translateY(-6px);
+      transform: translateY(-5px);
       box-shadow: 0 20px 40px -10px rgba(59, 16, 36, 0.15), 0 8px 18px -4px rgba(201, 154, 91, 0.22);
+    }
+
+    /* شكل الظرف المقفول وأنيميشن الفتح */
+    .envelope-closed {
+      position: relative;
+      background: linear-gradient(145deg, #FFFDF9 0%, #FDF3E6 55%, #FCECEF 100%);
+      border: 1.5px solid rgba(201, 154, 91, 0.65);
+      border-radius: 1.35rem;
+      box-shadow: 0 12px 28px -8px rgba(59, 16, 36, 0.12);
+      cursor: pointer;
+      overflow: hidden;
+      transition: transform 0.28s ease, box-shadow 0.28s ease, border-color 0.28s ease;
+    }
+
+    .envelope-closed:hover {
+      transform: translateY(-5px) scale(1.01);
+      border-color: #C99A5B;
+      box-shadow: 0 18px 34px -8px rgba(217, 107, 132, 0.22);
+    }
+
+    .envelope-flap {
+      position: relative;
+      background: linear-gradient(180deg, #F7EDE0 0%, #EED6B5 100%);
+      border-bottom: 1.5px dashed rgba(166, 120, 60, 0.45);
+      transform-origin: top center;
+      transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .envelope-seal {
+      box-shadow: 0 6px 16px rgba(184, 75, 101, 0.35);
+      transition: transform 0.3s ease;
+    }
+
+    .envelope-closed:hover .envelope-seal {
+      transform: scale(1.12) rotate(-6deg);
+    }
+
+    @keyframes letterReveal {
+      0% {
+        opacity: 0;
+        transform: translateY(16px) scale(0.97);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .letter-reveal-anim {
+      animation: letterReveal 0.42s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
 
     #sparkle-canvas {
@@ -339,7 +389,7 @@
       </p>
 
       <p class="max-w-2xl mx-auto text-plum-800/90 text-base sm:text-lg leading-relaxed mb-8 font-tajawal">
-        عملنالك المكان ده مخصوص عشان نجمع فيه كل حبنا وذكرياتنا وصورنا معاكي.. كل واحد بيحبك يقدر يسيبلك هنا كلمة من قلبه، صورة حلوة، أو لينك أغنية بتعبرله عن حبه لحد ما نحتفل بيكي يوم
+        عملنالك المكان ده مخصوص عشان نجمع فيه كل حبنا وذكرياتنا وصورنا معاكي.. كل رسالة بتتسابلك بتدخل جوه ظرف لحد ما تفتحيها بنفسك لحد ما نحتفل بيكي يوم
         <span class="font-bold text-plum-900 underline decoration-champagne-500 decoration-2 underline-offset-4">١٥ ديسمبر</span> 🤍
       </p>
 
@@ -408,7 +458,7 @@
         <button
           id="suggest-song-shortcut-btn"
           type="button"
-          onclick="openWishModal()"
+          onclick="openCreateWishModal()"
           class="w-full py-3 px-4 rounded-2xl bg-plum-900 hover:bg-plum-800 text-cream-50 border border-champagne-400 transition active:scale-95 flex items-center justify-center gap-2 text-xs sm:text-sm font-bold shadow-sm"
         >
           <span>🎶</span>
@@ -458,7 +508,6 @@
           اتمني أمنية واطفي الشمع يا Nona! 🎂💖
         </h2>
 
-        <!-- سؤال التورتة: كريمة ولا شيكولاتة؟ -->
         <div class="mb-5 p-3.5 rounded-2xl bg-white/10 border border-champagne-400/40">
           <p class="text-xs sm:text-sm font-bold text-champagne-300 mb-2.5">
             تأكلي تورتة كريمة ولا شيكولاتة؟ 🍰🍫❤️
@@ -592,16 +641,16 @@
       <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
         <div>
           <div class="flex items-center gap-2 text-champagne-600 text-sm font-bold mb-1">
-            <span>📸</span>
-            <span>ذكريات متجمعة أونلاين من كل اللي بيحبوها ❤️</span>
+            <span>✉️</span>
+            <span>كل رسالة مقفولة جوه ظرف — اضغطي على الظرف عشان يفتح بأنيميشن ❤️</span>
           </div>
           <h2 class="font-amiri text-3xl sm:text-4xl font-bold text-plum-900 flex items-center gap-3">
-            <span>حائط التهاني والذكريات 💕</span>
+            <span>حائط التهاني والظروف 💕</span>
             <span
               id="wishes-count-badge"
               class="text-sm font-cairo font-bold px-3 py-1 rounded-full bg-roseblush-100 text-plum-800 border border-roseblush-200"
             >
-              0 تهنئة 🤍
+              0 رسالة 🤍
             </span>
           </h2>
         </div>
@@ -649,17 +698,17 @@
         class="hidden text-center py-16 px-6 rounded-3xl bg-gradient-to-b from-white/95 to-cream-100/90 border border-champagne-300 shadow-sm"
       >
         <div class="w-16 h-16 mx-auto mb-4 rounded-full bg-roseblush-100 border border-roseblush-200 flex items-center justify-center text-3xl shadow-inner">
-          💌
+          ✉️
         </div>
         <h3 id="empty-state-title" class="font-amiri font-bold text-2xl text-plum-900 mb-2">
-          الحائط مستني أول ذكرى حلوة لماما فاطمة! ❤️
+          الحائط مستني أول ظرف وذكرى حلوة لماما فاطمة! ❤️
         </h3>
         <p id="empty-state-desc" class="text-sm sm:text-base text-plum-700 max-w-md mx-auto mb-6 leading-relaxed">
-          أي حد يوصله اللينك يقدر يكون أول واحد يكتب كلمة من القلب ويرفع صورة حلوة لـ Nona &amp; Tota عشان تشوفها وتفرح بيها يوم عيد ميلادها 💖
+          أي حد يوصله اللينك يقدر يكون أول واحد يكتب كلمة من القلب ويرفع صورة حلوة لـ Nona &amp; Tota عشان تدخل ظرف وتفرح بيها يوم عيد ميلادها 💖
         </p>
         <button
           type="button"
-          onclick="openWishModal()"
+          onclick="openCreateWishModal()"
           class="px-6 py-3 rounded-2xl bg-gradient-to-l from-plum-800 to-roseblush-600 text-white text-sm font-bold hover:from-plum-900 hover:to-roseblush-600 shadow-md transition active:scale-95"
         >
           اكتب أول تهنئة دلوقتي ✍️❤️
@@ -668,6 +717,7 @@
     </section>
   </main>
 
+  <!-- مودال إضافة أو تعديل رسالة -->
   <div
     id="wish-modal"
     class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-plum-900/60 backdrop-blur-sm overflow-y-auto"
@@ -687,14 +737,14 @@
       </button>
 
       <div class="text-center mb-6">
-        <span class="inline-block px-3 py-1 rounded-full bg-roseblush-100 text-roseblush-600 text-xs font-bold mb-2">
+        <span id="modal-badge" class="inline-block px-3 py-1 rounded-full bg-roseblush-100 text-roseblush-600 text-xs font-bold mb-2">
           ذكرى تفضل طول العمر ❤️
         </span>
-        <h3 class="font-amiri text-2xl sm:text-3xl font-bold text-plum-900">
+        <h3 id="modal-heading" class="font-amiri text-2xl sm:text-3xl font-bold text-plum-900">
           اكتب تهنئتك لماما فاطمة 💖
         </h3>
-        <p class="text-xs sm:text-sm text-plum-700 mt-1">
-          رسالتك وصورتك وأغنيتك هيظهروا فوراً على الحائط لكل العيلة والصحاب 💕
+        <p id="modal-subheading" class="text-xs sm:text-sm text-plum-700 mt-1">
+          رسالتك هتدخل جوه ظرف أنيق وتظهر فوراً على الحائط 💕
         </p>
       </div>
 
@@ -780,9 +830,6 @@
             placeholder="حط لينك أغنية (يوتيوب، سبوتيفاي، أنغامي...) https://..."
             class="w-full px-4 py-3 rounded-xl bg-white border border-champagne-300 focus:border-plum-700 focus:ring-2 focus:ring-plum-700/20 outline-none text-sm text-plum-900"
           />
-          <span class="block text-[11px] text-champagne-600 mt-1">
-            اختياري — لو حطيت لينك أغنية هتظهر كزرار "اسمع الأغنية 🎶" جوه كارت التهنئة بتاعك 💕
-          </span>
         </div>
 
         <div>
@@ -805,7 +852,7 @@
                 اضغط هنا لاختيار صورة من موبايلك أو جهازك ❤️
               </span>
               <span class="text-[11px] text-champagne-600">
-                هتتعرض كـ كارت ذكرى Polaroid أنيق 💕
+                هتتعرض جوه الرسالة بعد فتح الظرف 💕
               </span>
             </div>
 
@@ -832,7 +879,7 @@
           type="submit"
           class="w-full py-3.5 rounded-2xl bg-gradient-to-l from-plum-800 to-roseblush-600 hover:from-plum-900 hover:to-roseblush-600 text-white font-bold text-base shadow-lg transition active:scale-95 flex items-center justify-center gap-2"
         >
-          <span>إرسال التهنئة للحائط ❤️</span>
+          <span id="submit-btn-text">إرسال الظرف للحائط ❤️</span>
           <span>✨</span>
         </button>
       </form>
@@ -863,13 +910,16 @@
   <!-- Firebase Realtime Database & Application Logic -->
   <script type="module">
     import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js';
-    import { getDatabase, ref, push, onValue, runTransaction } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js';
+    import { getDatabase, ref, push, onValue, runTransaction, update } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js';
 
     const TARGET_BIRTHDAY = new Date('2026-12-15T00:00:00');
     let isPreviewCelebration = false;
     let currentFilter = 'all';
     let compressedPhotoBase64 = null;
+    let editingWishId = null;
     let allWishes = [];
+    let openedEnvelopeIds = new Set();
+    let justOpenedId = null;
     let likedWishIds = new Set();
     let db = null;
     let wishesDbRef = null;
@@ -1034,6 +1084,22 @@
       }
     };
 
+    // فتح وقفل الظرف بأنيميشن
+    window.openEnvelope = function (wishId, el) {
+      if (!wishId) return;
+      openedEnvelopeIds.add(wishId);
+      justOpenedId = wishId;
+      spawnTreatEffect(['✉️', '💖', '❤️', '✨'], el);
+      renderWishes();
+    };
+
+    window.closeEnvelope = function (wishId) {
+      if (!wishId) return;
+      openedEnvelopeIds.delete(wishId);
+      if (justOpenedId === wishId) justOpenedId = null;
+      renderWishes();
+    };
+
     function initDataLayer() {
       const syncDot = document.getElementById('sync-dot');
       const syncText = document.getElementById('sync-text');
@@ -1044,7 +1110,7 @@
         wishesDbRef = ref(db, 'birthday_wishes');
 
         syncDot.className = 'w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse';
-        syncText.textContent = 'الحائط متصل ومباشر — أي تهنئة أو صورة أو أغنية بتتبعت بتظهر فوراً لكل اللي معاهم اللينك ❤️';
+        syncText.textContent = 'الحائط متصل ومباشر — أي ظرف أو تعديل بيظهر فوراً للجميع ❤️';
 
         onValue(
           wishesDbRef,
@@ -1064,6 +1130,7 @@
                   photoData: data.photoData || null,
                   hearts: typeof data.hearts === 'number' ? data.hearts : 1,
                   createdAtMs: typeof data.createdAtMs === 'number' ? data.createdAtMs : Date.now(),
+                  updatedAtMs: typeof data.updatedAtMs === 'number' ? data.updatedAtMs : null,
                 });
               });
             }
@@ -1123,7 +1190,7 @@
       const countBadge = document.getElementById('wishes-count-badge');
 
       loadingGrid.classList.add('hidden');
-      countBadge.textContent = `${allWishes.length} تهنئة ❤️`;
+      countBadge.textContent = `${allWishes.length} رسالة ❤️`;
 
       let filtered = allWishes;
       if (currentFilter === 'photos') {
@@ -1137,12 +1204,12 @@
         emptyState.classList.remove('hidden');
 
         if (allWishes.length === 0) {
-          emptyTitle.textContent = 'الحائط مستني أول ذكرى حلوة لماما فاطمة! ❤️';
+          emptyTitle.textContent = 'الحائط مستني أول ظرف وذكرى حلوة لماما فاطمة! ❤️';
           emptyDesc.textContent =
-            'أي حد يوصله اللينك يقدر يكون أول واحد يكتب كلمة من القلب ويرفع صورة حلوة لـ Nona & Tota عشان تشوفها وتفرح بيها يوم عيد ميلادها 💖';
+            'أي حد يوصله اللينك يقدر يكون أول واحد يكتب كلمة من القلب ويرفع صورة حلوة لـ Nona & Tota عشان تدخل ظرف وتفرح بيها يوم عيد ميلادها 💖';
         } else {
-          emptyTitle.textContent = 'مفيش تهاني في القسم ده لسه 💕';
-          emptyDesc.textContent = 'جرّب تعرض "الكل" أو أضف تهنئة جديدة في القسم ده دلوقتي!';
+          emptyTitle.textContent = 'مفيش رسائل في القسم ده لسه 💕';
+          emptyDesc.textContent = 'جرّب تعرض "الكل" أو أضف رسالة جديدة في القسم ده دلوقتي!';
         }
         return;
       }
@@ -1153,6 +1220,8 @@
       grid.innerHTML = filtered
         .map((wish, idx) => {
           const isLiked = likedWishIds.has(wish.id);
+          const isOpened = openedEnvelopeIds.has(wish.id);
+          const isJustOpened = justOpenedId === wish.id;
           const safeName = escapeHTML(wish.senderName);
           const safeMsg = escapeHTML(wish.message).replace(/\n/g, '<br/>');
           const safeNick = escapeHTML(wish.nickname);
@@ -1160,6 +1229,49 @@
           const dateLabel = formatArabicDate(wish.createdAtMs);
           const variedHeart = heartPool[idx % heartPool.length];
 
+          // لو الظرف لسه مقفول
+          if (!isOpened) {
+            return `
+              <div onclick="openEnvelope('${wish.id}', this)" class="envelope-closed break-inside-avoid mb-6">
+                <div class="envelope-flap px-5 py-3.5 flex items-center justify-between gap-2">
+                  <span class="text-xs font-bold text-plum-900">✉️ ظرف مغلق لماما فاطمة ${variedHeart}</span>
+                  <span class="text-[11px] text-champagne-600 font-semibold">${dateLabel}</span>
+                </div>
+
+                <div class="p-6 text-center">
+                  <div class="envelope-seal w-14 h-14 mx-auto mb-3 rounded-full bg-gradient-to-br from-plum-800 to-roseblush-600 text-white flex items-center justify-center text-2xl border-2 border-champagne-300">
+                    ${variedHeart}
+                  </div>
+
+                  <h3 class="font-amiri text-xl font-bold text-plum-900 mb-1">
+                    رسالة من: ${safeName}
+                  </h3>
+
+                  <span class="inline-block px-3 py-0.5 rounded-full text-xs font-bold border ${badgeClass} mb-3">
+                    إلى ${safeNick} ${variedHeart}
+                  </span>
+
+                  <div class="text-xs font-bold text-roseblush-600 mt-1 flex items-center justify-center gap-1.5">
+                    <span>اضغطي لفتح الظرف وقراءة الرسالة</span>
+                    <span>✨</span>
+                  </div>
+
+                  <div class="mt-3 pt-2.5 border-t border-champagne-300/40 flex items-center justify-between text-[11px] text-plum-700/80">
+                    <span>${wish.photoData ? '📷 يحتوي على صورة' : '💌 رسالة مكتوبة'}</span>
+                    <button
+                      type="button"
+                      onclick="event.stopPropagation(); openEditWishModal('${wish.id}')"
+                      class="px-2.5 py-1 rounded-full bg-white/90 hover:bg-champagne-300/50 text-plum-900 font-bold border border-champagne-300 transition"
+                    >
+                      تعديل ✏️
+                    </button>
+                  </div>
+                </div>
+              </div>
+            `;
+          }
+
+          // لو الظرف اتفتح
           const photoBlock = wish.photoData
             ? `
             <div class="mb-4 overflow-hidden rounded-2xl bg-cream-100 border border-champagne-300/60 cursor-pointer group relative"
@@ -1195,7 +1307,7 @@
             : '';
 
           return `
-            <article class="polaroid-card break-inside-avoid p-5 mb-6 flex flex-col justify-between">
+            <article class="polaroid-card break-inside-avoid p-5 mb-6 flex flex-col justify-between ${isJustOpened ? 'letter-reveal-anim' : ''}">
               <div>
                 <div class="flex items-center justify-between gap-2 mb-3">
                   <div class="flex items-center gap-2.5">
@@ -1204,13 +1316,23 @@
                     </div>
                     <div>
                       <h3 class="font-bold text-sm text-plum-900 leading-snug">${safeName} ${variedHeart}</h3>
-                      <span class="text-[11px] text-champagne-600">${dateLabel}</span>
+                      <span class="text-[11px] text-champagne-600">${dateLabel}${wish.updatedAtMs ? ' • تم التعديل' : ''}</span>
                     </div>
                   </div>
 
-                  <span class="px-2.5 py-0.5 rounded-full text-xs font-bold border ${badgeClass}">
-                    إلى ${safeNick} ${variedHeart}
-                  </span>
+                  <div class="flex items-center gap-1.5">
+                    <span class="px-2.5 py-0.5 rounded-full text-xs font-bold border ${badgeClass}">
+                      إلى ${safeNick} ${variedHeart}
+                    </span>
+                    <button
+                      type="button"
+                      onclick="closeEnvelope('${wish.id}')"
+                      title="قفل الظرف"
+                      class="px-2 py-0.5 rounded-full bg-cream-200 hover:bg-champagne-300/60 text-plum-900 text-[11px] font-bold transition"
+                    >
+                      قفل ✉️
+                    </button>
+                  </div>
                 </div>
 
                 ${photoBlock}
@@ -1222,10 +1344,14 @@
                 ${songBlock}
               </div>
 
-              <div class="mt-4 pt-3 border-t border-cream-200 flex items-center justify-between">
-                <span class="text-[11px] text-champagne-600 font-semibold">
-                  ذكرى مرسلة لـ فاطمة ${variedHeart}
-                </span>
+              <div class="mt-4 pt-3 border-t border-cream-200 flex items-center justify-between gap-2">
+                <button
+                  type="button"
+                  onclick="openEditWishModal('${wish.id}')"
+                  class="px-3 py-1.5 rounded-full bg-cream-200/80 hover:bg-champagne-300/60 text-plum-900 text-xs font-bold transition active:scale-95"
+                >
+                  تعديل الرسالة ✏️
+                </button>
 
                 <button
                   type="button"
@@ -1281,16 +1407,27 @@
     const photoPreviewImg = document.getElementById('photo-preview-img');
     const removePhotoBtn = document.getElementById('remove-photo-btn');
 
+    function setPhotoPreview(base64) {
+      compressedPhotoBase64 = base64 || null;
+      if (compressedPhotoBase64) {
+        photoPreviewImg.src = compressedPhotoBase64;
+        photoPlaceholder.classList.add('hidden');
+        photoPreviewWrapper.classList.remove('hidden');
+      } else {
+        photoInput.value = '';
+        photoPreviewWrapper.classList.add('hidden');
+        photoPlaceholder.classList.remove('hidden');
+      }
+    }
+
     photoInput.addEventListener('change', async (e) => {
       const file = e.target.files?.[0];
       if (!file) return;
 
       try {
         showToast('جاري تجهيز وضغط الصورة...', '📸');
-        compressedPhotoBase64 = await compressImageFile(file);
-        photoPreviewImg.src = compressedPhotoBase64;
-        photoPlaceholder.classList.add('hidden');
-        photoPreviewWrapper.classList.remove('hidden');
+        const b64 = await compressImageFile(file);
+        setPhotoPreview(b64);
       } catch (err) {
         console.error(err);
         showToast('حصلت مشكلة في قراءة الصورة، جرب صورة تانية', '⚠️');
@@ -1299,22 +1436,20 @@
 
     removePhotoBtn.addEventListener('click', (e) => {
       e.stopPropagation();
-      compressedPhotoBase64 = null;
-      photoInput.value = '';
-      photoPreviewWrapper.classList.add('hidden');
-      photoPlaceholder.classList.remove('hidden');
+      setPhotoPreview(null);
     });
 
     const wishForm = document.getElementById('wish-form');
     wishForm.addEventListener('submit', async (e) => {
       e.preventDefault();
 
-      if (!wishesDbRef) {
+      if (!wishesDbRef || !db) {
         showToast('برجاء الانتظار لحظة حتى يكتمل الاتصال بقاعدة البيانات...', '⏳');
         return;
       }
 
       const submitBtn = document.getElementById('submit-wish-btn');
+      const submitBtnText = document.getElementById('submit-btn-text');
       const senderName = document.getElementById('sender-name').value.trim();
       const message = document.getElementById('wish-message').value.trim();
       const songUrl = sanitizeSongUrl(document.getElementById('wish-song-url').value);
@@ -1323,33 +1458,41 @@
       if (!senderName || !message) return;
 
       submitBtn.disabled = true;
-      submitBtn.innerHTML = '<span>جاري النشر على الحائط...</span><span>⏳</span>';
+      submitBtnText.textContent = editingWishId ? 'جاري حفظ التعديل...' : 'جاري إدخال الظرف للحائط...';
 
       try {
-        await push(wishesDbRef, {
-          senderName,
-          nickname,
-          message,
-          songUrl: songUrl || null,
-          photoData: compressedPhotoBase64 || null,
-          hearts: 1,
-          createdAtMs: Date.now(),
-        });
-
-        closeWishModal();
-        wishForm.reset();
-        compressedPhotoBase64 = null;
-        photoPreviewWrapper.classList.add('hidden');
-        photoPlaceholder.classList.remove('hidden');
-
-        triggerConfettiBurst();
-        showToast('تمت إضافة تهنئتك وذكراك الجميلة بنجاح وستظهر للجميع! 💖', '🎉');
+        if (editingWishId) {
+          const targetRef = ref(db, `birthday_wishes/${editingWishId}`);
+          await update(targetRef, {
+            senderName,
+            nickname,
+            message,
+            songUrl: songUrl || null,
+            photoData: compressedPhotoBase64 || null,
+            updatedAtMs: Date.now(),
+          });
+          closeWishModal();
+          showToast('تم تعديل الرسالة وحفظها بنجاح ✏️❤️', '✅');
+        } else {
+          await push(wishesDbRef, {
+            senderName,
+            nickname,
+            message,
+            songUrl: songUrl || null,
+            photoData: compressedPhotoBase64 || null,
+            hearts: 1,
+            createdAtMs: Date.now(),
+          });
+          closeWishModal();
+          triggerConfettiBurst();
+          showToast('تمت إضافة رسالتك جوه ظرف جديد على الحائط! ✉️💖', '🎉');
+        }
       } catch (err) {
-        console.error('Error adding wish:', err);
-        showToast('حدث خطأ أثناء الإرسال، تأكد من حجم الصورة وحاول مرة أخرى', '⚠️');
+        console.error('Error saving wish:', err);
+        showToast('حدث خطأ أثناء الحفظ، تأكد من حجم الصورة وحاول مرة أخرى', '⚠️');
       } finally {
         submitBtn.disabled = false;
-        submitBtn.innerHTML = '<span>إرسال التهنئة للحائط ❤️</span><span>✨</span>';
+        submitBtnText.textContent = editingWishId ? 'حفظ التعديلات ✏️' : 'إرسال الظرف للحائط ❤️';
       }
     });
 
@@ -1818,17 +1961,48 @@
 
     const wishModal = document.getElementById('wish-modal');
 
-    window.openWishModal = function () {
+    window.openCreateWishModal = function () {
+      editingWishId = null;
+      wishForm.reset();
+      setPhotoPreview(null);
+      document.getElementById('modal-badge').textContent = 'ذكرى تفضل طول العمر ❤️';
+      document.getElementById('modal-heading').textContent = 'اكتب تهنئتك لماما فاطمة 💖';
+      document.getElementById('modal-subheading').textContent = 'رسالتك هتدخل جوه ظرف أنيق وتظهر فوراً على الحائط 💕';
+      document.getElementById('submit-btn-text').textContent = 'إرسال الظرف للحائط ❤️';
+      wishModal.classList.remove('hidden');
+      wishModal.classList.add('flex');
+    };
+
+    window.openEditWishModal = function (wishId) {
+      const wish = allWishes.find((w) => w.id === wishId);
+      if (!wish) return;
+
+      editingWishId = wish.id;
+      document.getElementById('sender-name').value = wish.senderName || '';
+      document.getElementById('wish-message').value = wish.message || '';
+      document.getElementById('wish-song-url').value = wish.songUrl || '';
+
+      const radio = document.querySelector(`input[name="nickname"][value="${wish.nickname}"]`);
+      if (radio) radio.checked = true;
+
+      setPhotoPreview(wish.photoData || null);
+
+      document.getElementById('modal-badge').textContent = 'تعديل رسالة موجودة ✏️';
+      document.getElementById('modal-heading').textContent = 'عدّل رسالتك لماما فاطمة 💖';
+      document.getElementById('modal-subheading').textContent = 'التعديلات هتتحفظ وتظهر للجميع فوراً 💕';
+      document.getElementById('submit-btn-text').textContent = 'حفظ التعديلات ✏️';
+
       wishModal.classList.remove('hidden');
       wishModal.classList.add('flex');
     };
 
     window.closeWishModal = function () {
+      editingWishId = null;
       wishModal.classList.add('hidden');
       wishModal.classList.remove('flex');
     };
 
-    document.getElementById('open-modal-btn').addEventListener('click', openWishModal);
+    document.getElementById('open-modal-btn').addEventListener('click', openCreateWishModal);
     document.getElementById('close-modal-btn').addEventListener('click', closeWishModal);
     wishModal.addEventListener('click', (e) => {
       if (e.target === wishModal) closeWishModal();
@@ -1868,7 +2042,7 @@
     async function shareBirthdayLink() {
       const url = window.location.href;
       const shareText =
-        'بنجمع ذكريات وتهاني وأغاني لعيد ميلاد ماما فاطمة (Nona & Tota) يوم ١٥/١٢! ادخل اكتب تهنئتك وارفع صورتك أو أغنية بتعبرلها هنا 🎂💖:';
+        'بنجمع ذكريات وتهاني وأغاني جوه ظروف لعيد ميلاد ماما فاطمة (Nona & Tota) يوم ١٥/١٢! ادخل اكتب تهنئتك هنا 🎂💖:';
 
       if (navigator.share) {
         try {
@@ -1888,7 +2062,7 @@
       document.execCommand('copy');
       document.body.removeChild(tempInput);
 
-      showToast('تم نسخ اللينك! ابعته على واتساب للعيلة والصحاب عشان يضيفوا صورهم وتهانيهم ❤️', '🔗');
+      showToast('تم نسخ اللينك! ابعته على واتساب للعيلة والصحاب عشان يضيفوا ظروفهم ❤️', '🔗');
     }
 
     document.getElementById('share-link-btn').addEventListener('click', shareBirthdayLink);
