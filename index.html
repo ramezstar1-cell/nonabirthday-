@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>عيد ميلاد سعيد يا ماما فاطمة | Nona & Tota</title>
+  <title>عيد ميلاد سعيد يا ماما فاطمة | Nona & Tota ❤️</title>
 
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -167,6 +167,28 @@
       animation: smokeRise 1.1s ease-out forwards;
     }
 
+    @keyframes floatingTreat {
+      0% {
+        transform: translateY(0) scale(0.7) rotate(-8deg);
+        opacity: 0;
+      }
+      20% {
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(-130px) scale(1.25) rotate(12deg);
+        opacity: 0;
+      }
+    }
+
+    .treat-effect-item {
+      position: fixed;
+      z-index: 50;
+      pointer-events: none;
+      font-size: 1.75rem;
+      animation: floatingTreat 1.4s ease-out forwards;
+    }
+
     @keyframes floatBalloonUp {
       0% {
         transform: translate3d(0, 0, 0) rotate(var(--tilt-start, -4deg)) scale(0.85);
@@ -238,6 +260,9 @@
     class="fixed top-5 left-1/2 -translate-x-1/2 z-50 flex flex-col items-center gap-2 pointer-events-none w-11/12 max-w-md"
   ></div>
 
+  <!-- مشغل أغنية حقيقي لها -->
+  <audio id="real-song-player" loop preload="metadata"></audio>
+
   <header class="sticky top-0 z-30 backdrop-blur-md bg-cream-50/85 border-b border-champagne-300/60">
     <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between gap-2">
       <div class="flex items-center gap-2.5">
@@ -247,8 +272,8 @@
           <span class="font-playfair font-bold text-lg">F</span>
         </div>
         <div>
-          <span class="block text-sm font-bold text-plum-900 leading-tight">عيد ميلاد ماما فاطمة</span>
-          <span class="block text-xs text-champagne-600 font-playfair tracking-wide">Nona • Tota • 15 Dec</span>
+          <span class="block text-sm font-bold text-plum-900 leading-tight">عيد ميلاد ماما فاطمة ❤️</span>
+          <span class="block text-xs text-champagne-600 font-playfair tracking-wide">Nona 💖 • Tota 🌸 • 15 Dec</span>
         </div>
       </div>
 
@@ -260,7 +285,7 @@
           class="p-2.5 rounded-full bg-cream-200/80 hover:bg-champagne-300/60 text-plum-800 border border-champagne-300 transition active:scale-95 flex items-center gap-1.5 text-xs font-semibold"
         >
           <span id="music-icon" class="text-base">🎵</span>
-          <span class="hidden sm:inline" id="music-label">موسيقى العيد</span>
+          <span class="hidden sm:inline" id="music-label">موسيقى العيد 💕</span>
         </button>
 
         <button
@@ -269,7 +294,7 @@
           class="px-3 py-2 rounded-full bg-roseblush-100 hover:bg-roseblush-200 text-plum-800 border border-roseblush-200 transition active:scale-95 text-xs font-bold flex items-center gap-1.5"
         >
           <span>🎉</span>
-          <span id="preview-btn-text">معاينة يوم العيد</span>
+          <span id="preview-btn-text">معاينة يوم العيد 💖</span>
         </button>
 
         <button
@@ -278,7 +303,7 @@
           class="px-3.5 py-2 rounded-full bg-gradient-to-l from-plum-800 to-plum-700 hover:from-plum-900 hover:to-plum-800 text-cream-50 shadow-sm transition active:scale-95 text-xs font-bold flex items-center gap-1.5"
         >
           <span>🔗</span>
-          <span>شارك اللينك</span>
+          <span>شارك اللينك ❤️</span>
         </button>
       </div>
     </div>
@@ -295,25 +320,25 @@
         <span
           class="px-3.5 py-1 rounded-full bg-plum-900 text-champagne-300 text-xs sm:text-sm font-bold tracking-wide shadow-sm"
         >
-          👑 ست الكل ونور البيت
+          👑 ست الكل ونور البيت ❤️
         </span>
         <span
           class="px-3.5 py-1 rounded-full bg-white text-plum-800 border border-champagne-400 text-xs sm:text-sm font-playfair font-bold shadow-sm"
         >
-          ✨ Nona
+          ✨ Nona 💖
         </span>
         <span
           class="px-3.5 py-1 rounded-full bg-white text-roseblush-600 border border-roseblush-200 text-xs sm:text-sm font-playfair font-bold shadow-sm"
         >
-          💖 Tota
+          🌸 Tota 💕
         </span>
       </div>
 
       <h1 class="font-amiri text-4xl sm:text-5xl md:text-6xl font-bold text-plum-900 leading-tight mb-3">
-        كل سنة وإنتِ طيبة يا <span class="gold-gradient-text">ماما فاطمة</span>
+        كل سنة وإنتِ طيبة يا <span class="gold-gradient-text">ماما فاطمة</span> ❤️
       </h1>
       <p class="font-playfair italic text-xl sm:text-2xl text-champagne-600 mb-5">
-        Happy Birthday Dearest Fatma — Our Beloved Nona &amp; Tota
+        Happy Birthday Dearest Fatma — Our Beloved Nona &amp; Tota 💖
       </p>
 
       <p class="max-w-2xl mx-auto text-plum-800/90 text-base sm:text-lg leading-relaxed mb-8 font-tajawal">
@@ -321,28 +346,74 @@
         <span class="font-bold text-plum-900 underline decoration-champagne-500 decoration-2 underline-offset-4">١٥ ديسمبر</span> 🤍
       </p>
 
+      <!-- خانات التفاعل الخاصة بماما فاطمة: تاكل، تشرب، وأغنية لها -->
+      <div class="max-w-3xl mx-auto mb-8 rounded-3xl bg-white/90 border border-champagne-300 p-4 sm:p-6 shadow-sm">
+        <div class="text-xs sm:text-sm font-bold text-plum-900 mb-4">
+          ✨ ركن دلع Nona &amp; Tota الخاص ❤️
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <!-- خانة تاكل -->
+          <button
+            id="eat-treat-btn"
+            type="button"
+            class="group p-4 rounded-2xl bg-roseblush-100/80 hover:bg-roseblush-200/80 border border-roseblush-200 transition active:scale-95 flex flex-col items-center justify-center gap-1.5 text-center"
+          >
+            <span class="text-2xl group-hover:scale-110 transition">🍰</span>
+            <span class="font-bold text-sm text-plum-900">تاكل إيه النهاردة؟ ❤️</span>
+            <span class="text-[11px] text-roseblush-600 font-semibold">أحلى أكل وحلويات لست الكل</span>
+          </button>
+
+          <!-- خانة تشرب -->
+          <button
+            id="drink-treat-btn"
+            type="button"
+            class="group p-4 rounded-2xl bg-cream-200/80 hover:bg-champagne-300/50 border border-champagne-300 transition active:scale-95 flex flex-col items-center justify-center gap-1.5 text-center"
+          >
+            <span class="text-2xl group-hover:scale-110 transition">☕</span>
+            <span class="font-bold text-sm text-plum-900">تشرب إيه يروق مزاجها؟ 💖</span>
+            <span class="text-[11px] text-champagne-600 font-semibold">قهوة، شاي، أو عصير فريش</span>
+          </button>
+
+          <!-- خانة أغنية لها -->
+          <button
+            id="her-song-btn"
+            type="button"
+            class="group p-4 rounded-2xl bg-plum-900 hover:bg-plum-800 text-cream-50 border border-champagne-400 transition active:scale-95 flex flex-col items-center justify-center gap-1.5 text-center shadow-sm"
+          >
+            <span id="her-song-icon" class="text-2xl group-hover:scale-110 transition">🎶</span>
+            <span id="her-song-title" class="font-bold text-sm text-champagne-300">أغنية لها 💕</span>
+            <span id="her-song-sub" class="text-[11px] text-cream-200">اضغطي لتشغيل الأغنية</span>
+          </button>
+        </div>
+
+        <p id="treat-status-message" class="mt-3 text-xs sm:text-sm font-bold text-plum-800 min-h-[1.5rem]">
+          اختاري أي خانة وشوفي المفاجآت والقلوب 🤍
+        </p>
+      </div>
+
       <div id="countdown-wrapper" class="max-w-xl mx-auto mb-8">
         <div class="text-xs sm:text-sm font-bold text-champagne-600 mb-3 flex items-center justify-center gap-2">
           <span>⏳</span>
-          <span>العد التنازلي ليوم عيد ميلاد Nona &amp; Tota (15 / 12 / 2026)</span>
+          <span>العد التنازلي ليوم عيد ميلاد Nona &amp; Tota (15 / 12 / 2026) ❤️</span>
         </div>
 
         <div class="grid grid-cols-4 gap-2.5 sm:gap-4" dir="ltr">
           <div class="rounded-2xl bg-white/95 border border-champagne-300 p-3 sm:p-4 shadow-sm">
             <div id="cd-days" class="font-playfair text-2xl sm:text-4xl font-bold text-plum-900">00</div>
-            <div class="text-xs sm:text-sm text-champagne-600 font-cairo font-semibold mt-1">يوم</div>
+            <div class="text-xs sm:text-sm text-champagne-600 font-cairo font-semibold mt-1">يوم ❤️</div>
           </div>
           <div class="rounded-2xl bg-white/95 border border-champagne-300 p-3 sm:p-4 shadow-sm">
             <div id="cd-hours" class="font-playfair text-2xl sm:text-4xl font-bold text-plum-900">00</div>
-            <div class="text-xs sm:text-sm text-champagne-600 font-cairo font-semibold mt-1">ساعة</div>
+            <div class="text-xs sm:text-sm text-champagne-600 font-cairo font-semibold mt-1">ساعة 💖</div>
           </div>
           <div class="rounded-2xl bg-white/95 border border-champagne-300 p-3 sm:p-4 shadow-sm">
             <div id="cd-minutes" class="font-playfair text-2xl sm:text-4xl font-bold text-plum-900">00</div>
-            <div class="text-xs sm:text-sm text-champagne-600 font-cairo font-semibold mt-1">دقيقة</div>
+            <div class="text-xs sm:text-sm text-champagne-600 font-cairo font-semibold mt-1">دقيقة 💕</div>
           </div>
           <div class="rounded-2xl bg-white/95 border border-champagne-300 p-3 sm:p-4 shadow-sm">
             <div id="cd-seconds" class="font-playfair text-2xl sm:text-4xl font-bold text-roseblush-600">00</div>
-            <div class="text-xs sm:text-sm text-champagne-600 font-cairo font-semibold mt-1">ثانية</div>
+            <div class="text-xs sm:text-sm text-champagne-600 font-cairo font-semibold mt-1">ثانية 🤍</div>
           </div>
         </div>
       </div>
@@ -352,10 +423,10 @@
         class="hidden max-w-xl mx-auto mb-8 rounded-3xl bg-gradient-to-b from-plum-900 to-plum-800 text-cream-50 p-6 sm:p-8 shadow-2xl border-2 border-champagne-400 transition-all"
       >
         <div class="inline-block px-4 py-1 rounded-full bg-champagne-500/20 border border-champagne-400 text-champagne-300 text-xs font-bold mb-3">
-          🎊 النهاردة عيد ميلاد ست الكل! 🎊
+          🎊 النهاردة عيد ميلاد ست الكل! ❤️
         </div>
         <h2 class="font-amiri text-3xl sm:text-4xl font-bold text-champagne-300 mb-2">
-          اتمني أمنية واطفي الشمع يا Nona! 🎂
+          اتمني أمنية واطفي الشمع يا Nona! 🎂💖
         </h2>
         <p id="cake-instruction" class="text-cream-200 text-sm mb-6">
           اضغطي على اللهب فوق الشموع عشان تطفيهم وتسمعي تهنئة عيد الميلاد ✨
@@ -416,7 +487,7 @@
           </div>
 
           <div class="w-48 sm:w-56 h-14 rounded-t-2xl bg-gradient-to-r from-roseblush-100 via-white to-roseblush-100 border-b-4 border-roseblush-200 shadow-inner flex items-center justify-center relative">
-            <span class="font-playfair font-bold text-plum-800 text-sm tracking-wider">Nona &amp; Tota</span>
+            <span class="font-playfair font-bold text-plum-800 text-sm tracking-wider">Nona &amp; Tota 💖</span>
           </div>
           <div class="w-60 sm:w-72 h-16 rounded-t-xl rounded-b-2xl bg-gradient-to-r from-champagne-300 via-champagne-400 to-champagne-300 shadow-lg flex items-center justify-center border-t-2 border-white">
             <span class="font-amiri font-bold text-plum-900 text-lg">كل عام وأنتِ بخير ❤️</span>
@@ -430,7 +501,7 @@
           onclick="relightCandles()"
           class="hidden mt-4 px-4 py-1.5 rounded-full bg-champagne-500/30 hover:bg-champagne-500/50 text-champagne-300 text-xs font-bold border border-champagne-400/50 transition"
         >
-          🕯️ ولّع الشموع تاني
+          🕯️ ولّع الشموع تاني 💕
         </button>
       </div>
 
@@ -441,7 +512,7 @@
           class="w-full sm:w-auto px-7 py-4 rounded-2xl bg-gradient-to-l from-plum-800 via-plum-700 to-roseblush-600 hover:from-plum-900 hover:to-roseblush-600 text-white font-bold text-base sm:text-lg shadow-lg shadow-plum-900/20 transition transform hover:-translate-y-0.5 active:scale-95 flex items-center justify-center gap-2.5 animate-pulse-soft"
         >
           <span class="text-xl">💌</span>
-          <span>اكتب تهنئة لـ Nona &amp; Tota وارفع ذكرى</span>
+          <span>اكتب تهنئة لـ Nona &amp; Tota وارفع ذكرى ❤️</span>
         </button>
 
         <button
@@ -450,7 +521,7 @@
           class="w-full sm:w-auto px-6 py-4 rounded-2xl bg-white hover:bg-cream-200 text-plum-900 font-bold text-base border border-champagne-400 shadow-sm transition active:scale-95 flex items-center justify-center gap-2"
         >
           <span>📲</span>
-          <span>ابعت اللينك للعيلة والصحاب</span>
+          <span>ابعت اللينك للعيلة والصحاب 💖</span>
         </button>
       </div>
     </section>
@@ -460,15 +531,15 @@
         <div>
           <div class="flex items-center gap-2 text-champagne-600 text-sm font-bold mb-1">
             <span>📸</span>
-            <span>ذكريات متجمعة أونلاين من كل اللي بيحبوها</span>
+            <span>ذكريات متجمعة أونلاين من كل اللي بيحبوها ❤️</span>
           </div>
           <h2 class="font-amiri text-3xl sm:text-4xl font-bold text-plum-900 flex items-center gap-3">
-            <span>حائط التهاني والذكريات</span>
+            <span>حائط التهاني والذكريات 💕</span>
             <span
               id="wishes-count-badge"
               class="text-sm font-cairo font-bold px-3 py-1 rounded-full bg-roseblush-100 text-plum-800 border border-roseblush-200"
             >
-              0 تهنئة
+              0 تهنئة 🤍
             </span>
           </h2>
         </div>
@@ -479,28 +550,28 @@
             data-filter="all"
             class="filter-tab active px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-plum-800 text-white transition"
           >
-            الكل ✨
+            الكل ❤️
           </button>
           <button
             type="button"
             data-filter="photos"
             class="filter-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-bold text-plum-800 hover:bg-cream-100 transition"
           >
-            بالصور 📷
+            بالصور 📷💖
           </button>
           <button
             type="button"
             data-filter="notes"
             class="filter-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-bold text-plum-800 hover:bg-cream-100 transition"
           >
-            رسائل مكتوبة 💌
+            رسائل مكتوبة 💌💕
           </button>
         </div>
       </div>
 
       <div id="sync-status" class="mb-6 flex items-center gap-2 text-xs text-plum-700/80">
         <span id="sync-dot" class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
-        <span id="sync-text">جاري الاتصال بالحائط السحابي المشترك...</span>
+        <span id="sync-text">جاري الاتصال بالحائط السحابي المشترك... ❤️</span>
       </div>
 
       <div id="loading-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -519,17 +590,17 @@
           💌
         </div>
         <h3 id="empty-state-title" class="font-amiri font-bold text-2xl text-plum-900 mb-2">
-          الحائط مستني أول ذكرى حلوة لماما فاطمة! ✨
+          الحائط مستني أول ذكرى حلوة لماما فاطمة! ❤️
         </h3>
         <p id="empty-state-desc" class="text-sm sm:text-base text-plum-700 max-w-md mx-auto mb-6 leading-relaxed">
-          أي حد يوصله اللينك يقدر يكون أول واحد يكتب كلمة من القلب ويرفع صورة حلوة لـ Nona &amp; Tota عشان تشوفها وتفرح بيها يوم عيد ميلادها 🤍
+          أي حد يوصله اللينك يقدر يكون أول واحد يكتب كلمة من القلب ويرفع صورة حلوة لـ Nona &amp; Tota عشان تشوفها وتفرح بيها يوم عيد ميلادها 💖
         </p>
         <button
           type="button"
           onclick="openWishModal()"
           class="px-6 py-3 rounded-2xl bg-gradient-to-l from-plum-800 to-roseblush-600 text-white text-sm font-bold hover:from-plum-900 hover:to-roseblush-600 shadow-md transition active:scale-95"
         >
-          اكتب أول تهنئة دلوقتي ✍️
+          اكتب أول تهنئة دلوقتي ✍️❤️
         </button>
       </div>
     </section>
@@ -555,29 +626,40 @@
 
       <div class="text-center mb-6">
         <span class="inline-block px-3 py-1 rounded-full bg-roseblush-100 text-roseblush-600 text-xs font-bold mb-2">
-          ذكرى تفضل طول العمر 🤍
+          ذكرى تفضل طول العمر ❤️
         </span>
         <h3 class="font-amiri text-2xl sm:text-3xl font-bold text-plum-900">
-          اكتب تهنئتك لماما فاطمة
+          اكتب تهنئتك لماما فاطمة 💖
         </h3>
         <p class="text-xs sm:text-sm text-plum-700 mt-1">
-          رسالتك وصورتك هيظهروا فوراً على الحائط لكل العيلة والصحاب
+          رسالتك وصورتك هيظهروا فوراً على الحائط لكل العيلة والصحاب 💕
         </p>
       </div>
 
       <form id="wish-form" class="space-y-4">
         <div>
           <label for="sender-name" class="block text-sm font-bold text-plum-900 mb-1.5">
-            اسمك أو صلة القرابة <span class="text-roseblush-600">*</span>
+            اسمك أو صلة القرابة ❤️ <span class="text-roseblush-600">*</span>
           </label>
           <input
             id="sender-name"
             type="text"
             required
             maxlength="50"
-            placeholder="مثلاً: ابنك رامز، أختك منى، بنتك سارة..."
+            placeholder="مثلاً: ابنك رامز، أختي، خالتو، بنتك سارة..."
             class="w-full px-4 py-3 rounded-xl bg-white border border-champagne-300 focus:border-plum-700 focus:ring-2 focus:ring-plum-700/20 outline-none text-sm text-plum-900"
           />
+          <div class="flex flex-wrap gap-1.5 mt-2">
+            <button type="button" onclick="fillSenderPreset('أختي')" class="px-2.5 py-1 rounded-full bg-roseblush-100 hover:bg-roseblush-200 text-plum-900 text-xs font-bold transition">
+              أختي 💖
+            </button>
+            <button type="button" onclick="fillSenderPreset('خالتو')" class="px-2.5 py-1 rounded-full bg-cream-200 hover:bg-champagne-300/60 text-plum-900 text-xs font-bold transition">
+              خالتو 💕
+            </button>
+            <button type="button" onclick="fillSenderPreset('ابنك رامز')" class="px-2.5 py-1 rounded-full bg-roseblush-100 hover:bg-roseblush-200 text-plum-900 text-xs font-bold transition">
+              ابنك رامز ❤️
+            </button>
+          </div>
         </div>
 
         <div>
@@ -606,7 +688,7 @@
               <div
                 class="text-center py-2.5 px-2 rounded-xl bg-white border border-champagne-300 peer-checked:bg-champagne-600 peer-checked:text-white peer-checked:border-champagne-600 font-cairo font-bold text-sm transition"
               >
-                ست الكل 👑
+                ست الكل ❤️
               </div>
             </label>
           </div>
@@ -614,7 +696,7 @@
 
         <div>
           <label for="wish-message" class="block text-sm font-bold text-plum-900 mb-1.5">
-            رسالتك أو ذكرى حلوة معاها <span class="text-roseblush-600">*</span>
+            رسالتك أو ذكرى حلوة معاها 💕 <span class="text-roseblush-600">*</span>
           </label>
           <textarea
             id="wish-message"
@@ -628,7 +710,7 @@
 
         <div>
           <label class="block text-sm font-bold text-plum-900 mb-1.5">
-            أضف صورة ليكم سوا (اختياري) 📸
+            أضف صورة ليكم سوا (اختياري) 📸💖
           </label>
           <div
             id="photo-dropzone"
@@ -643,10 +725,10 @@
             <div id="photo-placeholder" class="py-2">
               <span class="text-2xl block mb-1">🖼️</span>
               <span class="text-xs sm:text-sm font-semibold text-plum-800 block">
-                اضغط هنا لاختيار صورة من موبايلك أو جهازك
+                اضغط هنا لاختيار صورة من موبايلك أو جهازك ❤️
               </span>
               <span class="text-[11px] text-champagne-600">
-                هتتعرض كـ كارت ذكرى Polaroid أنيق
+                هتتعرض كـ كارت ذكرى Polaroid أنيق 💕
               </span>
             </div>
 
@@ -673,7 +755,7 @@
           type="submit"
           class="w-full py-3.5 rounded-2xl bg-gradient-to-l from-plum-800 to-roseblush-600 hover:from-plum-900 hover:to-roseblush-600 text-white font-bold text-base shadow-lg transition active:scale-95 flex items-center justify-center gap-2"
         >
-          <span>إرسال التهنئة للحائط</span>
+          <span>إرسال التهنئة للحائط ❤️</span>
           <span>✨</span>
         </button>
       </form>
@@ -706,6 +788,10 @@
     import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js';
     import { getDatabase, ref, push, onValue, runTransaction } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js';
 
+    // حط هنا رابط الأغنية الحقيقي (مثلاً "./nona-song.mp3" بعد رفعه لـ GitHub أو رابط mp3 مباشر)
+    const REAL_SONG_URL = "";
+    const REAL_SONG_NAME = "أغنية خاصة لماما فاطمة";
+
     const TARGET_BIRTHDAY = new Date('2026-12-15T00:00:00');
     let isPreviewCelebration = false;
     let currentFilter = 'all';
@@ -714,6 +800,8 @@
     let likedWishIds = new Set();
     let db = null;
     let wishesDbRef = null;
+
+    const heartPool = ['❤️', '💖', '💕', '🤍', '🩷', '💓'];
 
     const firebaseConfig = {
       apiKey: "AIzaSyBOEzB-OkercSRKk6qljue-wIyGFXmFODY",
@@ -744,6 +832,60 @@
       }, 3600);
     }
 
+    window.fillSenderPreset = function (val) {
+      const input = document.getElementById('sender-name');
+      if (input) {
+        input.value = val;
+        input.focus();
+      }
+    };
+
+    // تأثير طاير للقلوب والأكل/المشروبات عند الضغط
+    function spawnTreatEffect(emojis, originEl) {
+      const rect = originEl ? originEl.getBoundingClientRect() : { left: window.innerWidth / 2, top: window.innerHeight / 2, width: 60 };
+      for (let i = 0; i < 8; i++) {
+        const el = document.createElement('div');
+        el.className = 'treat-effect-item';
+        el.textContent = emojis[i % emojis.length];
+        el.style.left = `${rect.left + Math.random() * (rect.width || 80)}px`;
+        el.style.top = `${rect.top - 10}px`;
+        document.body.appendChild(el);
+        setTimeout(() => el.remove(), 1450);
+      }
+    }
+
+    const eatBtn = document.getElementById('eat-treat-btn');
+    const drinkBtn = document.getElementById('drink-treat-btn');
+    const treatMsg = document.getElementById('treat-status-message');
+
+    const eatOptions = [
+      'أحلى قطعة جاتوه وكيك لماما فاطمة.. بالهنا والشفا وصحة وعافية ❤️🍰',
+      'أكلة بيتي حلوة ومنيو مخصوص لـ Nona & Tota.. ربنا يديم الصحة 💖🍽️',
+      'شوكولاتة وحلويات لست الكل.. دايماً منورة حياتنا 💕🍫'
+    ];
+
+    const drinkOptions = [
+      'أحلى فنجان قهوة مظبوط لـ Nona يروق البال ❤️☕',
+      'كوباية شاي بالنعناع أو مشروب دافي لست الكل.. بالهنا 💖🍵',
+      'عصير فريش ومنعش لـ Tota.. ألف هنا وصحة 🤍🥤'
+    ];
+
+    eatBtn.addEventListener('click', () => {
+      const picked = eatOptions[Math.floor(Math.random() * eatOptions.length)];
+      treatMsg.textContent = picked;
+      spawnTreatEffect(['🍰', '❤️', '🍫', '💖', '🍓'], eatBtn);
+      triggerConfettiBurst();
+      showToast('بالهنا والشفا يا ست الكل ❤️', '🍰');
+    });
+
+    drinkBtn.addEventListener('click', () => {
+      const picked = drinkOptions[Math.floor(Math.random() * drinkOptions.length)];
+      treatMsg.textContent = picked;
+      spawnTreatEffect(['☕', '💖', '🍵', '💕', '🥂'], drinkBtn);
+      triggerConfettiBurst();
+      showToast('ألف هنا وصحة على قلبك يا Nona 💖', '☕');
+    });
+
     function initDataLayer() {
       const syncDot = document.getElementById('sync-dot');
       const syncText = document.getElementById('sync-text');
@@ -754,7 +896,7 @@
         wishesDbRef = ref(db, 'birthday_wishes');
 
         syncDot.className = 'w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse';
-        syncText.textContent = 'الحائط متصل ومباشر — أي تهنئة أو صورة بتتبعت بتظهر فوراً لكل اللي معاهم اللينك';
+        syncText.textContent = 'الحائط متصل ومباشر — أي تهنئة أو صورة بتتبعت بتظهر فوراً لكل اللي معاهم اللينك ❤️';
 
         onValue(
           wishesDbRef,
@@ -767,7 +909,7 @@
                 if (!data) return;
                 liveDocs.push({
                   id,
-                  senderName: data.senderName || 'محب لـ ماما فاطمة',
+                  senderName: data.senderName || 'محب لـ ماما فاطمة ❤️',
                   nickname: data.nickname || 'Nona',
                   message: data.message || '',
                   photoData: data.photoData || null,
@@ -832,7 +974,7 @@
       const countBadge = document.getElementById('wishes-count-badge');
 
       loadingGrid.classList.add('hidden');
-      countBadge.textContent = `${allWishes.length} تهنئة`;
+      countBadge.textContent = `${allWishes.length} تهنئة ❤️`;
 
       let filtered = allWishes;
       if (currentFilter === 'photos') {
@@ -846,11 +988,11 @@
         emptyState.classList.remove('hidden');
 
         if (allWishes.length === 0) {
-          emptyTitle.textContent = 'الحائط مستني أول ذكرى حلوة لماما فاطمة! ✨';
+          emptyTitle.textContent = 'الحائط مستني أول ذكرى حلوة لماما فاطمة! ❤️';
           emptyDesc.textContent =
-            'أي حد يوصله اللينك يقدر يكون أول واحد يكتب كلمة من القلب ويرفع صورة حلوة لـ Nona & Tota عشان تشوفها وتفرح بيها يوم عيد ميلادها 🤍';
+            'أي حد يوصله اللينك يقدر يكون أول واحد يكتب كلمة من القلب ويرفع صورة حلوة لـ Nona & Tota عشان تشوفها وتفرح بيها يوم عيد ميلادها 💖';
         } else {
-          emptyTitle.textContent = 'مفيش تهاني في القسم ده لسه 🌷';
+          emptyTitle.textContent = 'مفيش تهاني في القسم ده لسه 💕';
           emptyDesc.textContent = 'جرّب تعرض "الكل" أو أضف تهنئة جديدة في القسم ده دلوقتي!';
         }
         return;
@@ -860,13 +1002,14 @@
       grid.classList.remove('hidden');
 
       grid.innerHTML = filtered
-        .map((wish) => {
+        .map((wish, idx) => {
           const isLiked = likedWishIds.has(wish.id);
           const safeName = escapeHTML(wish.senderName);
           const safeMsg = escapeHTML(wish.message).replace(/\n/g, '<br/>');
           const safeNick = escapeHTML(wish.nickname);
           const badgeClass = getNicknameBadgeStyle(wish.nickname);
           const dateLabel = formatArabicDate(wish.createdAtMs);
+          const variedHeart = heartPool[idx % heartPool.length];
 
           const photoBlock = wish.photoData
             ? `
@@ -879,7 +1022,7 @@
                 class="w-full h-auto max-h-80 object-cover transition duration-500 group-hover:scale-105"
               />
               <div class="absolute bottom-2 left-2 px-2.5 py-1 rounded-full bg-black/50 text-white text-[11px] backdrop-blur-sm opacity-0 group-hover:opacity-100 transition">
-                تكبير الصورة 🔍
+                تكبير الصورة 🔍💖
               </div>
             </div>
           `
@@ -894,13 +1037,13 @@
                       ${safeName.charAt(0)}
                     </div>
                     <div>
-                      <h3 class="font-bold text-sm text-plum-900 leading-snug">${safeName}</h3>
+                      <h3 class="font-bold text-sm text-plum-900 leading-snug">${safeName} ${variedHeart}</h3>
                       <span class="text-[11px] text-champagne-600">${dateLabel}</span>
                     </div>
                   </div>
 
                   <span class="px-2.5 py-0.5 rounded-full text-xs font-bold border ${badgeClass}">
-                    إلى ${safeNick}
+                    إلى ${safeNick} ${variedHeart}
                   </span>
                 </div>
 
@@ -913,7 +1056,7 @@
 
               <div class="mt-4 pt-3 border-t border-cream-200 flex items-center justify-between">
                 <span class="text-[11px] text-champagne-600 font-semibold">
-                  ذكرى مرسلة لـ فاطمة 💌
+                  ذكرى مرسلة لـ فاطمة ${variedHeart}
                 </span>
 
                 <button
@@ -925,7 +1068,7 @@
                       : 'bg-roseblush-100/80 hover:bg-roseblush-200 text-roseblush-600'
                   }"
                 >
-                  <span>${isLiked ? '❤️' : '🤍'}</span>
+                  <span>${isLiked ? variedHeart : '🤍'}</span>
                   <span>${wish.hearts}</span>
                 </button>
               </div>
@@ -1036,7 +1179,7 @@
         showToast('حدث خطأ أثناء الإرسال، تأكد من حجم الصورة وحاول مرة أخرى', '⚠️');
       } finally {
         submitBtn.disabled = false;
-        submitBtn.innerHTML = '<span>إرسال التهنئة للحائط</span><span>✨</span>';
+        submitBtn.innerHTML = '<span>إرسال التهنئة للحائط ❤️</span><span>✨</span>';
       }
     });
 
@@ -1082,7 +1225,7 @@
 
       const days = Math.floor(diff / (1000 * 60 * 60 * 24));
       const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
-      const minutes = Math.floor((diff / 1000 / 60) % 60);
+      const minutes = Math.floor((diff / (1000 / 60)) % 60);
       const seconds = Math.floor((diff / 1000) % 60);
 
       document.getElementById('cd-days').textContent = String(days).padStart(2, '0');
@@ -1101,11 +1244,11 @@
       isPreviewCelebration = !isPreviewCelebration;
       updateCountdown();
       if (isPreviewCelebration) {
-        previewBtnText.textContent = 'العودة للعد التنازلي';
+        previewBtnText.textContent = 'العودة للعد التنازلي ❤️';
         triggerConfettiBurst();
-        showToast('وضع معاينة يوم ١٥ ديسمبر! جربي تطفي الشمع يا Nona 🎂', '🎊');
+        showToast('وضع معاينة يوم ١٥ ديسمبر! جربي تطفي الشمع يا Nona 🎂💖', '🎊');
       } else {
-        previewBtnText.textContent = 'معاينة يوم العيد';
+        previewBtnText.textContent = 'معاينة يوم العيد 💖';
       }
     });
 
@@ -1120,8 +1263,7 @@
 
       if (flame) {
         flame.classList.remove('animate-flicker', 'candle-flame');
-        flame.style.opacity = '0';
-        flame.style.transform = 'scale(0.2)';
+        flame.classList.add('opacity-0', 'scale-0', 'pointer-events-none');
       }
 
       if (smoke) {
@@ -1134,7 +1276,7 @@
 
       if (blownCandles.every(Boolean)) {
         document.getElementById('cake-instruction').textContent =
-          '🎉 كل سنة وإنتِ طيبة وبألف خير وصحة يا ماما فاطمة! (اضغطي على البالونات لفرقعتها 🎈) 🎉';
+          '🎉 كل سنة وإنتِ طيبة وبألف خير وصحة يا ماما فاطمة! (اضغطي على البالونات لفرقعتها 🎈) ❤️';
         document.getElementById('relight-btn').classList.remove('hidden');
         launchGrandBirthdayCelebration();
         playBirthdayMelody();
@@ -1153,8 +1295,7 @@
         }
 
         if (flame) {
-          flame.style.opacity = '1';
-          flame.style.transform = 'scale(1)';
+          flame.classList.remove('opacity-0', 'scale-0', 'pointer-events-none');
           flame.classList.add('candle-flame', 'animate-flicker');
         }
       });
@@ -1163,6 +1304,54 @@
         'اضغطي على اللهب فوق الشموع عشان تطفيهم وتسمعي تهنئة عيد الميلاد ✨';
       document.getElementById('relight-btn').classList.add('hidden');
     };
+
+    // تشغيل أغنية حقيقية لها
+    const realSongPlayer = document.getElementById('real-song-player');
+    const herSongBtn = document.getElementById('her-song-btn');
+    const herSongIcon = document.getElementById('her-song-icon');
+    const herSongTitle = document.getElementById('her-song-title');
+    const herSongSub = document.getElementById('her-song-sub');
+    let isRealSongPlaying = false;
+
+    if (REAL_SONG_URL) {
+      realSongPlayer.src = REAL_SONG_URL;
+    }
+
+    function stopRealSong() {
+      realSongPlayer.pause();
+      isRealSongPlaying = false;
+      herSongIcon.textContent = '🎶';
+      herSongTitle.textContent = 'أغنية لها 💕';
+      herSongSub.textContent = 'اضغطي لتشغيل الأغنية';
+    }
+
+    herSongBtn.addEventListener('click', () => {
+      if (!REAL_SONG_URL) {
+        spawnTreatEffect(['🎶', '❤️', '💖', '💕'], herSongBtn);
+        treatMsg.textContent = 'حط رابط ملف الأغنية (مثلاً ./song.mp3) جوه REAL_SONG_URL في الكود عشان تشتغل بجد 🎶❤️';
+        showToast('أضف رابط الأغنية جوه REAL_SONG_URL في الكود الأول 🎶', '🎧');
+        return;
+      }
+
+      if (!isRealSongPlaying) {
+        stopBirthdayMelody();
+        realSongPlayer.play().then(() => {
+          isRealSongPlaying = true;
+          herSongIcon.textContent = '⏸️';
+          herSongTitle.textContent = 'شغالة دلوقتي ❤️';
+          herSongSub.textContent = REAL_SONG_NAME;
+          treatMsg.textContent = `🎶 بتشتغل دلوقتي: ${REAL_SONG_NAME} لماما فاطمة ❤️`;
+          spawnTreatEffect(['🎶', '❤️', '💖', '💕', '🎵'], herSongBtn);
+          triggerConfettiBurst();
+        }).catch(() => {
+          showToast('تعذر تشغيل الأغنية، تأكد من الرابط أو صيغة الملف', '⚠️');
+        });
+      } else {
+        stopRealSong();
+        treatMsg.textContent = 'تم إيقاف الأغنية مؤقتاً 💕';
+        showToast('تم إيقاف الأغنية', '⏸️');
+      }
+    });
 
     let audioCtx = null;
     let isPlayingMelody = false;
@@ -1220,7 +1409,7 @@
       const iconEl = document.getElementById('music-icon');
       const labelEl = document.getElementById('music-label');
       if (iconEl) iconEl.textContent = '🎵';
-      if (labelEl) labelEl.textContent = 'موسيقى العيد';
+      if (labelEl) labelEl.textContent = 'موسيقى العيد 💕';
     }
 
     function playBirthdayMelody() {
@@ -1229,13 +1418,17 @@
         return;
       }
 
+      if (isRealSongPlaying) {
+        stopRealSong();
+      }
+
       try {
         const ctx = getAudioContext();
         isPlayingMelody = true;
         const iconEl = document.getElementById('music-icon');
         const labelEl = document.getElementById('music-label');
         if (iconEl) iconEl.textContent = '🎶';
-        if (labelEl) labelEl.textContent = 'إيقاف اللحن';
+        if (labelEl) labelEl.textContent = 'إيقاف اللحن ❤️';
 
         const N = {
           C4: 261.63,
@@ -1325,7 +1518,7 @@
       const wasPlaying = isPlayingMelody;
       playBirthdayMelody();
       if (!wasPlaying) {
-        showToast('كل سنة وإنتِ طيبة يا ماما فاطمة 🎶', '🎂');
+        showToast('كل سنة وإنتِ طيبة يا ماما فاطمة ❤️🎶', '🎂');
       } else {
         showToast('تم إيقاف الموسيقى مؤقتاً', '🎵');
       }
@@ -1528,7 +1721,7 @@
       if (!wish || !wish.photoData) return;
       document.getElementById('lightbox-img').src = wish.photoData;
       document.getElementById('lightbox-caption').textContent = `“${wish.message}”`;
-      document.getElementById('lightbox-sender').textContent = `من: ${wish.senderName} • إلى ${wish.nickname}`;
+      document.getElementById('lightbox-sender').textContent = `من: ${wish.senderName} • إلى ${wish.nickname} ❤️`;
       const lb = document.getElementById('lightbox-modal');
       lb.classList.remove('hidden');
       lb.classList.add('flex');
@@ -1577,7 +1770,7 @@
       document.execCommand('copy');
       document.body.removeChild(tempInput);
 
-      showToast('تم نسخ اللينك! ابعته على واتساب للعيلة والصحاب عشان يضيفوا صورهم وتهانيهم 📲', '🔗');
+      showToast('تم نسخ اللينك! ابعته على واتساب للعيلة والصحاب عشان يضيفوا صورهم وتهانيهم ❤️', '🔗');
     }
 
     document.getElementById('share-link-btn').addEventListener('click', shareBirthdayLink);
